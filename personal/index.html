@@ -155,6 +155,8 @@
     }
 
     /* Publications */
+    .pub-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
+    .pub-heading p { margin: 0; color: var(--muted); font-size: 14px; }
     .pub-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--rule-strong); }
     .filters { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; }
     .filters button { font: inherit; font-size: 15px; line-height: 1.4; padding: 8px 14px; border: 0; background: #fff; color: var(--muted); cursor: pointer; }
@@ -167,10 +169,9 @@
     .year-links a { color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums; }
     .year-links a:hover { color: var(--accent); text-decoration: underline; }
     .pub-key { margin: 0 0 4px; font-size: 15px; color: var(--faint); }
-    .pub-year { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 24px; padding-top: 28px; }
+    .pub-year { padding-top: 20px; }
     .pub-year + .pub-year { border-top: 1px solid var(--rule); }
-    .pub-year > h3 { margin: 0; font: 400 26px/1.3 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
-    .pub-year > h3 span { position: sticky; top: 84px; display: block; }
+    .pub-year > h3 { margin: 0 0 14px; font: 400 26px/1.3 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
     .pub-list { list-style: none; margin: 0; padding: 0; }
     .pub { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-bottom: 26px; }
     .pub-id { padding-top: 3px; font-size: 14px; line-height: 1.6; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -221,8 +222,6 @@
       .pub-tools { align-items: flex-start; flex-direction: column; }
       .filters { width: 100%; }
       .filters button { flex: 1 1 auto; padding: 9px 8px; }
-      .pub-year { grid-template-columns: 1fr; gap: 14px; padding-top: 24px; }
-      .pub-year > h3 span { position: static; }
       .pub { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
       .pub-title { font-size: 18px; }
       .service-cols { grid-template-columns: 1fr; gap: 32px; }
@@ -233,7 +232,6 @@
       .topbar, .skip-link, .pub-tools, .year-links, .masthead-links, footer { display: none !important; }
       section, .masthead { padding: 18pt 0; }
       .pub, .research-card { break-inside: avoid; }
-      .pub-year > h3 span { position: static; }
       a { color: inherit; text-decoration: none; }
     }
   </style>
@@ -494,11 +492,11 @@
     </section>
 
     <section id="publications" aria-labelledby="publications-title">
-      <div class="wrap section-grid">
-        <div class="section-aside">
+      <div class="wrap">
+        <header class="pub-heading">
           <h2 id="publications-title">Publications</h2>
-          <p class="aside-note">J: journal article<br>C: conference paper</p>
-        </div>
+          <p>J: journal article · C: conference paper</p>
+        </header>
         <div>
           <div class="pub-tools">
             <div class="filters" role="group" aria-label="Filter publications" hidden>
@@ -512,7 +510,7 @@
           <p class="filter-status" role="status" aria-live="polite"></p>
 
           <!-- EDIT PUBLICATIONS: keep identifiers, author order and DOI links; set data-kind="journal" or "conference". -->
-          <div class="pub-year" id="year-2026"><h3><span>2026</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2026"><h3>2026</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j1"><span class="pub-id">J1</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1109/TRPMS.2026.3665469">High-Resolution GAGG-SiPM Detectors for Preclinical Coincidence SPECT</a></p>
               <p class="pub-authors"><strong>H. Wang</strong>, J. Xie, Y. Jin, L. Meng, and J. Du</p>
@@ -533,7 +531,7 @@
             </div></li>
           </ol></div>
 
-          <div class="pub-year" id="year-2025"><h3><span>2025</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2025"><h3>2025</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j4"><span class="pub-id">J4</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1186/s40658-025-00759-y">Dual-Ended Readout TOF-DOI PET Detectors Based on 3.2 mm and 1.6 mm Pitch LYSO Arrays</a></p>
               <p class="pub-authors"><strong>H. Wang</strong>, J. Xie, J. Qi, S. R. Cherry, and J. Du</p>
@@ -566,7 +564,7 @@
             </div></li>
           </ol></div>
 
-          <div class="pub-year" id="year-2024"><h3><span>2024</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2024"><h3>2024</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j9"><span class="pub-id">J9</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1109/TRPMS.2024.3381865">PET Detectors Based on Multi-Resolution SiPM Arrays</a></p>
               <p class="pub-authors">J. Xie, <strong>H. Wang</strong>, S. R. Cherry, and J. Du</p>
@@ -587,7 +585,7 @@
             </div></li>
           </ol></div>
 
-          <div class="pub-year" id="year-2023"><h3><span>2023</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2023"><h3>2023</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j10"><span class="pub-id">J10</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1016/j.nima.2023.168334">A SiPM-based dual and triple coincidence system for positron annihilation lifetime measurement</a></p>
               <p class="pub-authors"><strong>H.B. Wang</strong>, X.X. Han, J.D. Liu, H.J. Zhang, H. Liang, and B.J. Ye</p>
@@ -620,7 +618,7 @@
             </div></li>
           </ol></div>
 
-          <div class="pub-year" id="year-2022"><h3><span>2022</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2022"><h3>2022</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j12"><span class="pub-id">J12</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1016/j.nima.2022.166921">A new digital positron annihilation lifetime spectrometer for a single piece of micron-thickness film</a></p>
               <p class="pub-authors">Q.H. Zhao, X.X. Han, <strong>H.B. Wang</strong>, Y. Dong, Y.H. Li, M. Luo, J.Q. Guo, J.D. Liu, H.J. Zhang, and B.J. Ye</p>
@@ -635,7 +633,7 @@
             </div></li>
           </ol></div>
 
-          <div class="pub-year" id="year-2020"><h3><span>2020</span></h3><ol class="pub-list">
+          <div class="pub-year" id="year-2020"><h3>2020</h3><ol class="pub-list">
             <li class="pub" data-kind="journal" id="j14"><span class="pub-id">J14</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1016/j.nima.2020.163662">A new SiPM-based positron annihilation lifetime spectrometer using LYSO and LFS-3 scintillators</a></p>
               <p class="pub-authors"><strong>H.B. Wang</strong>, Q.H. Zhao, H. Liang, B.C. Gu, J.D. Liu, H.J. Zhang, and B.J. Ye</p>
