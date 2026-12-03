@@ -64,20 +64,95 @@
     .about-text { max-width: 44em; margin: 0; font: 400 22px/1.65 var(--serif); color: var(--ink); }
 
     /* Research */
-    .themes { display: grid; gap: 32px; }
-    .theme { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: start; margin: 0; }
-    .theme + .theme { padding-top: 32px; border-top: 1px solid var(--rule); }
-    .theme h3 { margin: 0 0 10px; font: 600 20px/1.4 var(--sans); color: var(--ink); }
-    .theme p { margin: 0; color: var(--text); }
-    .plate { margin: 0; }
-    .plate svg { display: block; width: 100%; height: auto; background: var(--plate); border: 1px solid var(--rule); }
-    .plate figcaption { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--muted); }
-    .plate figcaption b { font-weight: 600; color: var(--ink); }
-    .fig text { font-family: var(--sans); fill: #33434e; }
-    .fig .lbl { font-size: 15px; }
-    .fig .lbl-s { font-size: 13.5px; fill: #4b5862; }
-    .fig .lbl-sig { fill: #8a5a1c; }
-    .fig .math { font-family: var(--serif); font-style: italic; }
+    .research-wrap {
+      --figure-ink: #245666;
+      --figure-soft: #9bb4b8;
+      --figure-light: #f2f6f5;
+      --figure-accent: #a4643a;
+    }
+    .research-wrap > h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 24px; }
+    .directions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+    }
+    .direction {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr);
+      align-items: center;
+      gap: 14px;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .direction:nth-child(-n+2) { border-top-color: var(--rule-strong); }
+    .direction h3 {
+      margin: 0;
+      color: var(--ink);
+      font: 400 clamp(31px, 4vw, 43px)/1.05 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .direction .expansion { margin: 6px 0 11px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+    .research-card .focus { margin: 0; font-size: 16px; line-height: 1.46; }
+    .research-papers { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .research-papers li { line-height: 1.2; }
+    .research-papers a { font-size: 13px; line-height: 1.35; text-decoration-color: #9ab0b8; }
+    .research-papers a:hover { text-decoration-color: currentColor; }
+    .research-figure {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 220/160;
+      color: var(--figure-ink);
+      background: var(--figure-light);
+    }
+    .research-figure .soft { stroke: var(--figure-soft); }
+    .research-figure .accent { stroke: var(--figure-accent); }
+    .research-figure .hit { fill: var(--figure-accent); stroke: none; }
+    .research-figure .wash { fill: #e4edeb; }
+    .research-figure .dash { stroke-dasharray: 3 4; }
+    .direction-slot {
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 24px;
+      border: 1px dashed var(--rule-strong);
+      color: var(--muted);
+      align-self: stretch;
+      margin: 14px 0 0;
+    }
+    .direction-slot svg { flex: none; color: #718c93; }
+    .direction-slot p { margin: 0; font: 400 21px/1.2 var(--serif); }
+    .support-heading { margin: 42px 0 16px; font: 400 27px/1.2 var(--serif); color: var(--ink); }
+    .technologies {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .technology { min-width: 0; background: var(--figure-light); padding: 14px 16px 19px; }
+    .technology .research-figure { width: 100%; max-height: 105px; aspect-ratio: 150/83; }
+    .technology h4 { margin: 9px 0 7px; color: var(--ink); font: 600 16px/1.3 var(--sans); }
+    .technology .focus { font-size: 14px; }
+    @media (max-width: 860px) {
+      .directions { gap: 0 20px; }
+      .direction { grid-template-columns: 1fr; align-content: start; gap: 12px; }
+      .direction .research-figure { grid-row: 1; max-height: 155px; }
+      .technologies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .directions { grid-template-columns: minmax(0, 1fr); }
+      .direction { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; }
+      .direction .research-figure { grid-row: auto; }
+      .direction-slot { min-height: 80px; padding: 15px; margin-top: 4px; }
+      .support-heading { margin-top: 32px; }
+      .technology { padding: 12px; }
+    }
+    @media (max-width: 380px) {
+      .direction { grid-template-columns: 1fr; }
+      .direction .research-figure { grid-row: 1; max-height: 135px; }
+      .technologies { grid-template-columns: minmax(0, 1fr); }
+    }
 
     /* Publications */
     .pub-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--rule-strong); }
@@ -100,6 +175,8 @@
     .pub { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-bottom: 26px; }
     .pub-id { padding-top: 3px; font-size: 14px; line-height: 1.6; color: var(--faint); font-variant-numeric: tabular-nums; }
     .pub-body { min-width: 0; }
+    .pub:target .pub-id { color: var(--accent); font-weight: 700; }
+    .pub:target .pub-title { background: var(--plate); }
     .pub-title { margin: 0 0 4px; font: 400 19px/1.45 var(--serif); color: var(--ink); }
     .pub-title a { color: inherit; text-decoration: none; }
     .pub-title a:hover { color: var(--accent); text-decoration: underline; }
@@ -127,8 +204,6 @@
       :root { --gutter: 32px; }
       .section-grid { grid-template-columns: 1fr; gap: 24px; }
       .masthead-grid { grid-template-columns: 1fr; gap: 32px; }
-      .theme { grid-template-columns: 1fr; gap: 20px; }
-      .theme .plate { max-width: 600px; }
     }
     @media (max-width: 640px) {
       :root { --gutter: 20px; }
@@ -143,8 +218,6 @@
       section { padding: 44px 0; }
       .about-text { font-size: 20px; }
       h2 { font-size: 27px; }
-      .themes { gap: 36px; }
-      .theme + .theme { padding-top: 36px; }
       .pub-tools { align-items: flex-start; flex-direction: column; }
       .filters { width: 100%; }
       .filters button { flex: 1 1 auto; padding: 9px 8px; }
@@ -159,7 +232,7 @@
       body { font-size: 11pt; }
       .topbar, .skip-link, .pub-tools, .year-links, .masthead-links, footer { display: none !important; }
       section, .masthead { padding: 18pt 0; }
-      .pub, .theme { break-inside: avoid; }
+      .pub, .research-card { break-inside: avoid; }
       .pub-year > h3 span { position: static; }
       a { color: inherit; text-decoration: none; }
     }
@@ -211,163 +284,211 @@
     </section>
 
     <section id="research" aria-labelledby="research-title">
-      <div class="wrap section-grid">
-        <div class="section-aside">
-          <h2 id="research-title">Research</h2>
-          <p class="aside-note">Figures are schematic and not to scale.</p>
+      <div class="wrap research-wrap">
+        <h2 id="research-title">Research Directions</h2>
+        <div class="directions">
+          <article class="research-card direction">
+            <div>
+              <h3>PET</h3>
+              <p class="expansion">Positron Emission Tomography</p>
+              <p class="focus">Time-of-flight and depth encoding in PET detectors.</p>
+              <ul class="research-papers" aria-label="Selected publications">
+                <li><a href="#j4" title="Dual-Ended Readout TOF-DOI PET Detectors Based on 3.2 mm and 1.6 mm Pitch LYSO Arrays" aria-label="J4. Dual-Ended Readout TOF-DOI PET Detectors Based on 3.2 mm and 1.6 mm Pitch LYSO Arrays">[J4]</a></li>
+                <li><a href="#j5" title="Development of Whole-Body TOF-DOI PET Detector Using Dual-Ended Readout Method" aria-label="J5. Development of Whole-Body TOF-DOI PET Detector Using Dual-Ended Readout Method">[J5]</a></li>
+              </ul>
+            </div>
+            <svg class="research-figure" viewBox="0 0 220 160" role="img" aria-labelledby="pet-visual">
+              <title id="pet-visual">Two nearly opposite annihilation photons reach a pair of modules on the PET detector ring</title>
+              <defs>
+                <path id="pet-sector" d="M100.06 21.84 A59 59 0 0 1 119.94 21.84 L117.75 34.66 A46 46 0 0 0 102.25 34.66 Z"/>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <use href="#pet-sector" transform="rotate(11.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(33.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(56.25 110 80)" class="wash"/>
+                <use href="#pet-sector" transform="rotate(78.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(101.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(123.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(146.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(168.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(191.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(213.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(236.25 110 80)" class="wash"/>
+                <use href="#pet-sector" transform="rotate(258.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(281.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(303.75 110 80)"/>
+                <use href="#pet-sector" transform="rotate(326.25 110 80)"/>
+                <use href="#pet-sector" transform="rotate(348.75 110 80)"/>
+                <path class="accent" stroke-width="1.65" stroke-linecap="round"
+                      d="M110 80L148.25 54.44M110 80L71.75 105.56
+                         M141.4 55.2L148.25 54.44l-3.1 5.7
+                         M78.6 104.8L71.75 105.56l3.1-5.7"/>
+              </g>
+              <circle class="hit" cx="110" cy="80" r="3.6"/>
+            </svg>
+          </article>
+
+          <article class="research-card direction">
+            <div>
+              <h3>SPECT</h3>
+              <p class="expansion">Single-Photon Emission Computed Tomography</p>
+              <p class="focus">High-resolution detectors for preclinical coincidence SPECT.</p>
+              <ul class="research-papers" aria-label="Selected publications">
+                <li><a href="#j1" title="High-Resolution GAGG-SiPM Detectors for Preclinical Coincidence SPECT" aria-label="J1. High-Resolution GAGG-SiPM Detectors for Preclinical Coincidence SPECT">[J1]</a></li>
+              </ul>
+            </div>
+            <svg class="research-figure" viewBox="0 0 220 160" role="img" aria-labelledby="spect-visual">
+              <title id="spect-visual">Two cascade photons strike inward-facing detector heads at near-normal incidence in this schematic</title>
+              <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+                <defs>
+                  <g id="spect-head">
+                    <rect class="wash" x="-12" y="-30" width="24" height="60" rx="2"/>
+                    <path d="M-3-30v60M5-30v60M-3-18H12M-3-6H12M-3 6H12M-3 18H12"/>
+                    <path class="accent" stroke-width="2" d="M12-7v14"/>
+                  </g>
+                </defs>
+                <circle class="soft dash" cx="110" cy="109" r="25"/>
+                <use href="#spect-head" transform="translate(57 56) rotate(45)"/>
+                <use href="#spect-head" transform="translate(163 56) rotate(135)"/>
+                <path class="accent" stroke-width="1.8" stroke-linecap="round"
+                      d="M105.5 104.5 65.5 64.5m2.5 6.5-2.5-6.5 6.5 2.5
+                         M114.5 104.5l40-40m-2.5 6.5 2.5-6.5-6.5 2.5"/>
+              </g>
+              <circle class="hit" cx="110" cy="109" r="4"/>
+            </svg>
+          </article>
+
+          <article class="research-card direction">
+            <div>
+              <h3>PAS</h3>
+              <p class="expansion">Positron Annihilation Spectroscopy</p>
+              <p class="focus">Positron lifetime spectrometry for thin films and defect studies.</p>
+              <ul class="research-papers" aria-label="Selected publications">
+                <li><a href="#j12" title="A new digital positron annihilation lifetime spectrometer for a single piece of micron-thickness film" aria-label="J12. A new digital positron annihilation lifetime spectrometer for a single piece of micron-thickness film">[J12]</a></li>
+                <li><a href="#j10" title="A SiPM-based dual and triple coincidence system for positron annihilation lifetime measurement" aria-label="J10. A SiPM-based dual and triple coincidence system for positron annihilation lifetime measurement">[J10]</a></li>
+              </ul>
+            </div>
+            <svg class="research-figure" viewBox="0 0 220 160" role="img" aria-labelledby="pas-visual">
+              <title id="pas-visual">A lattice vacancy and a schematic positron lifetime decay curve</title>
+              <defs>
+                <circle id="pas-atom" r="3.4"/>
+              </defs>
+              <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+                <path class="soft" d="M34 48h60M34 63h60M34 78h60M34 93h60M34 108h60M34 48v60m15-60v60m15-60v60m15-60v60m15-60v60"/>
+                <g class="wash">
+                  <use href="#pas-atom" x="34" y="48"/>
+                  <use href="#pas-atom" x="49" y="48"/>
+                  <use href="#pas-atom" x="64" y="48"/>
+                  <use href="#pas-atom" x="79" y="48"/>
+                  <use href="#pas-atom" x="94" y="48"/>
+                  <use href="#pas-atom" x="34" y="63"/>
+                  <use href="#pas-atom" x="49" y="63"/>
+                  <use href="#pas-atom" x="64" y="63"/>
+                  <use href="#pas-atom" x="79" y="63"/>
+                  <use href="#pas-atom" x="94" y="63"/>
+                  <use href="#pas-atom" x="34" y="78"/>
+                  <use href="#pas-atom" x="49" y="78"/>
+                  <use href="#pas-atom" x="79" y="78"/>
+                  <use href="#pas-atom" x="94" y="78"/>
+                  <use href="#pas-atom" x="34" y="93"/>
+                  <use href="#pas-atom" x="49" y="93"/>
+                  <use href="#pas-atom" x="64" y="93"/>
+                  <use href="#pas-atom" x="79" y="93"/>
+                  <use href="#pas-atom" x="94" y="93"/>
+                  <use href="#pas-atom" x="34" y="108"/>
+                  <use href="#pas-atom" x="49" y="108"/>
+                  <use href="#pas-atom" x="64" y="108"/>
+                  <use href="#pas-atom" x="79" y="108"/>
+                  <use href="#pas-atom" x="94" y="108"/>
+                </g>
+                <circle class="accent" fill="var(--figure-light)" cx="64" cy="78" r="8"/>
+                <path class="accent" stroke-width="1.8" d="M48 31q13 14 15 35m-4-4 4 4 3-5"/>
+                <path class="soft dash" d="M101 78h20"/>
+                <path d="M130 49v59h62"/>
+                <path class="accent" stroke-width="2" d="M133 53c11 27 24 41 34 46 7 4 13 6 22 7"/>
+              </g>
+            </svg>
+          </article>
+
+          <div class="direction-slot">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3">
+              <circle cx="11" cy="11" r="9.5"/><path d="M11 6.8v8.4m-4.2-4.2h8.4"/>
+            </svg>
+            <p>Areas for Exploration</p>
+          </div>
         </div>
-        <!-- EDIT RESEARCH: short theme descriptions; figures are schematic illustrations, not data. -->
-        <div class="themes">
 
-          <article class="theme">
-            <div>
-              <h3>Detection and imaging</h3>
-              <p>Scintillator–SiPM detectors with time-of-flight and depth-of-interaction capability, and coincidence systems for positron annihilation lifetime measurement.</p>
-            </div>
-            <figure class="plate">
-              <svg class="fig" viewBox="0 0 480 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-t">
-                <title id="fig1-t">Two-panel schematic. (a) A ring imaging system and a dual-ended readout detector module, with SiPM arrays on both ends of a scintillator array and depth of interaction indicated along the crystals. (b) A positron annihilation lifetime measurement: a sodium-22 source between two sample pieces; a 1.27 MeV gamma ray reaches the start detector and a 511 keV annihilation gamma ray reaches the stop detector; the time difference between the two signals is the positron lifetime.</title>
-                <text class="lbl" x="12" y="24" style="font-weight:600">(a)</text>
-                <g>
-                <defs>
-                  <marker id="f1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4b6b7d"/></marker>
-                  <marker id="f1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ad7428"/></marker>
-                </defs>
-                <!-- ring of detector modules -->
-                <g transform="translate(122 140)">
-                  <circle r="96" fill="none" stroke="#c9d4da" stroke-width="1"/>
-                  <g fill="#dbe7ee" stroke="#3f6578" stroke-width="1.2">
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(0)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(22.5)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(45)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(67.5)" fill="#1f4e6a"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(90)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(112.5)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(135)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(157.5)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(180)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(202.5)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(225)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(247.5)" fill="#1f4e6a"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(270)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(292.5)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(315)"/>
-                    <rect x="-11" y="-104" width="22" height="18" transform="rotate(337.5)"/>
-                  </g>
-                  <ellipse cx="-6" cy="8" rx="34" ry="26" fill="#eef2f4" stroke="#9fb0ba" stroke-width="1"/>
-                  <!-- line of response between the two highlighted modules (67.5° and 247.5°) -->
-                  <line x1="85" y1="-35" x2="-85" y2="35" stroke="#ad7428" stroke-width="1.6" stroke-dasharray="5 4"/>
-                  <circle cx="-8" cy="3" r="3.6" fill="#ad7428"/>
-                </g>
-                <text class="lbl-s" x="122" y="268" text-anchor="middle">Ring of detector modules</text>
-                <!-- zoom guides -->
-                <path d="M218 98 L292 44 M218 112 L292 236" stroke="#9fb0ba" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
-                <!-- module -->
-                <g>
-                  <rect x="300" y="40" width="96" height="14" fill="#1f4e6a"/>
-                  <rect x="300" y="226" width="96" height="14" fill="#1f4e6a"/>
-                  <rect x="300" y="56" width="96" height="168" fill="#dbe7ee" stroke="#3f6578" stroke-width="1.2"/>
-                  <g stroke="#7f9cad" stroke-width="1">
-                    <line x1="312" y1="56" x2="312" y2="224"/><line x1="324" y1="56" x2="324" y2="224"/><line x1="336" y1="56" x2="336" y2="224"/><line x1="348" y1="56" x2="348" y2="224"/><line x1="360" y1="56" x2="360" y2="224"/><line x1="372" y1="56" x2="372" y2="224"/><line x1="384" y1="56" x2="384" y2="224"/>
-                  </g>
-                  <!-- incident gamma and interaction -->
-                  <path d="M296 18 L337 128" stroke="#ad7428" stroke-width="1.8" fill="none" marker-end="url(#f1-g)"/>
-                  <circle cx="342" cy="138" r="4" fill="#ad7428"/>
-                  <!-- light to both ends -->
-                  <path d="M342 130 V60 M342 146 V220" stroke="#ad7428" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
-                  <!-- DOI dimension -->
-                  <path d="M408 222 V142" stroke="#4b6b7d" stroke-width="1.3" marker-start="url(#f1-arr)" marker-end="url(#f1-arr)"/>
-                  <line x1="350" y1="138" x2="414" y2="138" stroke="#9fb0ba" stroke-width="1" stroke-dasharray="3 3"/>
-                </g>
-                <text class="lbl math lbl-sig" x="282" y="22">γ</text>
-                <text class="lbl" x="404" y="52">SiPM</text>
-                <text class="lbl" x="404" y="238">SiPM</text>
-                <text class="lbl" x="418" y="186">DOI</text>
-                <text class="lbl-s" x="348" y="268" text-anchor="middle">Dual-ended readout module</text>
-              
-                </g>
-                <line x1="16" y1="290" x2="464" y2="290" stroke="#c9d4da" stroke-width="1"/>
-                <text class="lbl" x="12" y="316" style="font-weight:600">(b)</text>
-                <g transform="translate(0 280)">
-                <defs>
-                  <marker id="f3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ad7428"/></marker>
-                  <marker id="f3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#4b6b7d"/></marker>
-                </defs>
-                <!-- detectors: scintillator + SiPM -->
-                <g stroke="#3f6578" stroke-width="1.2">
-                  <rect x="70" y="48" width="44" height="64" fill="#dbe7ee"/>
-                  <rect x="366" y="48" width="44" height="64" fill="#dbe7ee"/>
-                </g>
-                <rect x="56" y="48" width="12" height="64" fill="#1f4e6a"/>
-                <rect x="412" y="48" width="12" height="64" fill="#1f4e6a"/>
-                <!-- sample sandwich -->
-                <rect x="226" y="54" width="10" height="52" fill="#c9d4da" stroke="#4b6b7d" stroke-width="1"/>
-                <rect x="244" y="54" width="10" height="52" fill="#c9d4da" stroke="#4b6b7d" stroke-width="1"/>
-                <circle cx="240" cy="80" r="4" fill="#ad7428"/>
-                <!-- gammas -->
-                <path d="M226 80 H120" stroke="#ad7428" stroke-width="1.8" marker-end="url(#f3-g)"/>
-                <path d="M254 80 H360" stroke="#ad7428" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#f3-g)"/>
-                <text class="lbl lbl-sig" x="172" y="70" text-anchor="middle">1.27 MeV</text>
-                <text class="lbl lbl-sig" x="306" y="70" text-anchor="middle">511 keV</text>
-                <text class="lbl" x="92" y="134" text-anchor="middle">Start</text>
-                <text class="lbl" x="388" y="134" text-anchor="middle">Stop</text>
-                <text class="lbl-s" x="240" y="128" text-anchor="middle">sample / ²²Na / sample</text>
-                <!-- timing -->
-                <line x1="40" y1="236" x2="456" y2="236" stroke="#7f9cad" stroke-width="1"/>
-                <path d="M40 236 H88 L94 176 L104 236 H360 L366 176 L376 236 H456" fill="none" stroke="#1f4e6a" stroke-width="2.2" stroke-linejoin="round"/>
-                <g stroke="#9fb0ba" stroke-width="1" stroke-dasharray="3 3"><line x1="94" y1="164" x2="94" y2="250"/><line x1="366" y1="164" x2="366" y2="250"/></g>
-                <path d="M98 170 H362" stroke="#4b6b7d" stroke-width="1.3" marker-start="url(#f3-arr)" marker-end="url(#f3-arr)"/>
-                <rect x="208" y="156" width="64" height="26" fill="#f3f6f8"/>
-                <text class="lbl math" x="240" y="175" text-anchor="middle" style="font-size:18px">Δt</text>
-                <text class="lbl-s math" x="94" y="266" text-anchor="middle">t₀</text>
-                <text class="lbl-s math" x="366" y="266" text-anchor="middle">t₁</text>
-                <text class="lbl-s" x="240" y="212" text-anchor="middle">positron lifetime</text>
-              
-                </g>
-              </svg>
-              <figcaption><b>Fig. 1.</b> (a) Ring imaging system and dual-ended readout module. (b) Lifetime measurement with a ²²Na source.</figcaption>
-            </figure>
+        <h3 class="support-heading" id="support-title">Supporting Technologies</h3>
+        <div class="technologies" role="group" aria-labelledby="support-title">
+          <article class="research-card technology">
+            <svg class="research-figure" viewBox="0 0 150 83" role="img" aria-labelledby="simulation-visual">
+              <title id="simulation-visual">Monte Carlo tracks through a detector geometry and optical photon branches from an interaction</title>
+              <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+                <path class="wash" d="M36 31l44-20 44 20-44 20zM36 31v22l44 20 44-20V31M80 51v22"/>
+                <path class="soft" d="M50 25l44 20v22m-29-49 44 20v22M50 37v22m15-15v22"/>
+                <path class="accent" stroke-width="1.7" d="M15 17l45 26 16-10 25 8m-41 2 18 16 39 5m-57-21 15-5 27-20"/>
+                <path class="soft dash" d="M61 43l-10 13 25 10"/>
+                <circle class="hit" cx="60" cy="43" r="3.4"/>
+              </g>
+            </svg>
+            <h4>Geant4 Simulation</h4>
+            <p class="focus">Particle and optical photon transport in detector models.</p>
           </article>
-
-          <article class="theme">
-            <div>
-              <h3>Readout electronics</h3>
-              <p>Front-end, digitisation and FPGA-based acquisition for timing, energy and position measurement.</p>
-            </div>
-            <figure class="plate">
-              <svg class="fig" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-t">
-                <title id="fig2-t">Schematic multichannel readout chain: SiPM array channels pass through front-end amplifiers and discriminators, are digitised by TDC and ADC, and are processed by an FPGA that outputs timing, energy and position data.</title>
-                <defs><marker id="f2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4b6b7d"/></marker></defs>
-                <!-- SiPM array -->
-                <g fill="#1f4e6a"><rect x="24" y="42" width="30" height="22"/><rect x="24" y="70" width="30" height="22"/><rect x="24" y="98" width="30" height="22"/><rect x="24" y="126" width="30" height="22"/></g>
-                <!-- channel lines to amplifiers -->
-                <g stroke="#ad7428" stroke-width="1.5"><line x1="54" y1="53" x2="104" y2="53"/><line x1="54" y1="81" x2="104" y2="81"/><line x1="54" y1="109" x2="104" y2="109"/><line x1="54" y1="137" x2="104" y2="137"/></g>
-                <!-- front-end box with amplifier triangles -->
-                <rect x="94" y="30" width="96" height="130" fill="#dbe7ee" stroke="#3f6578" stroke-width="1.2"/>
-                <g fill="#fff" stroke="#3f6578" stroke-width="1.2"><path d="M106 45 L106 61 L124 53Z"/><path d="M106 73 L106 89 L124 81Z"/><path d="M106 101 L106 117 L124 109Z"/><path d="M106 129 L106 145 L124 137Z"/></g>
-                <g stroke="#3f6578" stroke-width="1.2" fill="none"><path d="M124 53 H140 M124 81 H140 M124 109 H140 M124 137 H140"/></g>
-                <g fill="#fff" stroke="#3f6578" stroke-width="1.2"><rect x="140" y="45" width="36" height="16"/><rect x="140" y="73" width="36" height="16"/><rect x="140" y="101" width="36" height="16"/><rect x="140" y="129" width="36" height="16"/></g>
-                <!-- bus to digitiser -->
-                <g stroke="#4b6b7d" stroke-width="1.2"><path d="M176 53 H206 M176 81 H206 M176 109 H206 M176 137 H206"/></g>
-                <rect x="206" y="30" width="80" height="130" fill="#dbe7ee" stroke="#3f6578" stroke-width="1.2"/>
-                <line x1="286" y1="95" x2="312" y2="95" stroke="#4b6b7d" stroke-width="1.4" marker-end="url(#f2-arr)"/>
-                <rect x="314" y="54" width="78" height="82" fill="#1f4e6a"/>
-                <line x1="392" y1="95" x2="418" y2="95" stroke="#4b6b7d" stroke-width="1.4" marker-end="url(#f2-arr)"/>
-                <g class="lbl" text-anchor="middle">
-                  <text x="246" y="90">TDC</text><text x="246" y="110">ADC</text>
-                  <text x="353" y="100" style="fill:#fff">FPGA</text>
-                </g>
-                <g class="lbl-s">
-                  <text x="422" y="80">time</text><text x="422" y="99">energy</text><text x="422" y="118">position</text>
-                </g>
-                <g class="lbl-s" text-anchor="middle">
-                  <text x="39" y="182">SiPM array</text><text x="142" y="182">Front-end</text><text x="246" y="182">Digitisation</text><text x="353" y="182">Processing</text>
-                </g>
-              </svg>
-              <figcaption><b>Fig. 2.</b> Multichannel readout chain.</figcaption>
-            </figure>
+          <article class="research-card technology">
+            <svg class="research-figure" viewBox="0 0 150 83" role="img" aria-labelledby="detector-visual">
+              <title id="detector-visual">Pixelated scintillator array coupled to a SiPM array at one end</title>
+              <g stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+                <path fill="#bad1d4" d="M24.45 48.05L24.45 54.05L70.65 74.95L124.55 52.95L124.55 46.95Z"/>
+                <path fill="#d1e0e0" d="M24.45 48.05L78.35 26.05L124.55 46.95L70.65 68.95Z"/>
+                <path fill="none" d="M70.65 68.95L70.65 74.95"/>
+                <path fill="#e1ebea" d="M29 32L71 51L120 31L120 47L71 67L29 48Z"/>
+                <path fill="#f8faf9" d="M29 32L78 12L120 31L71 51Z"/>
+                <path fill="none" d="M71 51L71 67 M41.25 27L83.25 46L83.25 62 M88.5 16.75L39.5 36.75L39.5 52.75 M53.5 22L95.5 41L95.5 57 M99 21.5L50 41.5L50 57.5 M65.75 17L107.75 36L107.75 52 M109.5 26.25L60.5 46.25L60.5 62.25"/>
+              </g>
+            </svg>
+            <h4>Radiation Detectors</h4>
+            <p class="focus">Pixelated scintillators and SiPM arrays.</p>
+            <ul class="research-papers" aria-label="Selected publications">
+              <li><a href="#j2" title="High spatial resolution dual-ended readout PET detector based on continuous resistive layer silicon photomultiplier" aria-label="J2. High spatial resolution dual-ended readout PET detector based on continuous resistive layer silicon photomultiplier">[J2]</a></li>
+              <li><a href="#j7" title="High-resolution dual-ended readout PET detectors based on 0.5 mm pitch LYSO arrays with various reflectors" aria-label="J7. High-resolution dual-ended readout PET detectors based on 0.5 mm pitch LYSO arrays with various reflectors">[J7]</a></li>
+            </ul>
           </article>
-
+          <article class="research-card technology">
+            <svg class="research-figure" viewBox="0 0 150 83" role="img" aria-labelledby="readout-visual">
+              <title id="readout-visual">A detector pulse crosses two thresholds used in timing and energy readout</title>
+              <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <path class="soft" d="M15 60h119"/>
+                <path class="soft dash" d="M18 29h108M18 46h108"/>
+                <path class="soft dash" d="M41 46v21m53-21v21"/>
+                <path stroke-width="1.9" d="M16 57h13c7 0 9-7 12-11 4-7 7-37 12-37 9 0 14 16 20 23 7 8 15 13 21 14 10 5 21 8 34 11"/>
+                <path class="accent" stroke-width="1.6" d="M41 66v6m0-3h53m0-3v6"/>
+                <circle class="hit" cx="41" cy="46" r="3"/><circle class="hit" cx="94" cy="46" r="3"/>
+              </g>
+            </svg>
+            <h4>Readout Electronics</h4>
+            <p class="focus">SiPM front ends for precision timing and energy measurement.</p>
+            <ul class="research-papers" aria-label="Selected publications">
+              <li><a href="#j15" title="Multiple time-over-threshold readout electronics for fast timing and energy resolving in a SiPM-based positron annihilation lifetime spectrometer" aria-label="J15. Multiple time-over-threshold readout electronics for fast timing and energy resolving in a SiPM-based positron annihilation lifetime spectrometer">[J15]</a></li>
+              <li><a href="#j11" title="Evaluation of a resistor-chain-based SiPM detector for positron annihilation lifetime measurement" aria-label="J11. Evaluation of a resistor-chain-based SiPM detector for positron annihilation lifetime measurement">[J11]</a></li>
+            </ul>
+          </article>
+          <article class="research-card technology">
+            <svg class="research-figure" viewBox="0 0 150 83" role="img" aria-labelledby="methods-visual">
+              <title id="methods-visual">An event timing distribution narrows after calibration</title>
+              <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <path class="soft" d="M19 12v53h113"/>
+                <path class="soft dash" d="M22 64c37 0 34-30 62-30 24 0 23 25 42 29M68 13v52"/>
+                <path stroke-width="1.8" d="M22 64c30 0 30-47 46-47s14 47 46 47"/>
+                <path class="accent" d="M83 24H73m4-4-4 4 4 4"/>
+              </g>
+            </svg>
+            <h4>Signal Processing</h4>
+            <p class="focus">Timing calibration and multiparameter event discrimination.</p>
+            <ul class="research-papers" aria-label="Selected publications">
+              <li><a href="#j6" title="A Time-Walk and Timing-Shift Correction Method for Dual-Ended Readout TOF-DOI PET Detectors" aria-label="J6. A Time-Walk and Timing-Shift Correction Method for Dual-Ended Readout TOF-DOI PET Detectors">[J6]</a></li>
+              <li><a href="#j13" title="A multi-parameter discrimination digital positron annihilation lifetime spectrometer using a fast digital oscilloscope" aria-label="J13. A multi-parameter discrimination digital positron annihilation lifetime spectrometer using a fast digital oscilloscope">[J13]</a></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -604,6 +725,13 @@
         });
         status.textContent = countOf(kind) + ' publications shown.';
       }));
+
+      document.getElementById('research').addEventListener('click', event => {
+        const citation = event.target.closest('.research-papers a');
+        if (!citation) return;
+        const publication = document.getElementById(citation.hash.slice(1));
+        if (publication?.hidden) group.querySelector('[data-filter="all"]').click();
+      });
 
       const links = [...document.querySelectorAll('.topbar nav a')];
       const sections = links.map(l => document.querySelector(l.getAttribute('href')));
