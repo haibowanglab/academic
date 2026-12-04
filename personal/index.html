@@ -414,7 +414,7 @@
     }
 
     .ap-pet-detail { display: none; color: #315b69; }
-    .principle-figure .ap-sandwich-label { font-size: 11px; }
+    .principle-figure .ap-sandwich-label text { font-size: 11px; }
     .principle-figure .ap-readout-context { font-size: 13px; }
     .principle-figure .ap-processing-note { font-size: 12px; }
     .ap-data-rows { fill: none; stroke: #527e8b; stroke-width: 2; }
@@ -456,6 +456,35 @@
     @keyframes ap-zoom-link {
       0%, 17%, 100% { opacity: .1; }
       34%, 92% { opacity: 1; }
+    }
+
+    .principle-figure .ap-photon-tag { fill: #934821; font-size: 12px; font-weight: 600; }
+    .principle-figure .ap-light-tag { fill: #276e78; font-size: 12px; font-weight: 600; }
+    .ap-stack-leaders { fill: none; stroke: #718f99; stroke-width: 1; }
+    @media (prefers-reduced-motion: no-preference) {
+      .principle-dialog[open] .ap-tag-early { animation: ap-tag-early var(--ap-cycle, 4.8s) linear infinite; }
+      .principle-dialog[open] .ap-tag-late { animation: ap-tag-late var(--ap-cycle, 4.8s) linear infinite; }
+      .principle-dialog[open] .ap-tag-pet { animation: ap-tag-pet var(--ap-cycle, 4.8s) linear infinite; }
+      .principle-dialog[open] .ap-tag-spect { animation: ap-tag-spect var(--ap-cycle, 4.8s) linear infinite; }
+    }
+    @keyframes ap-tag-early {
+      0%, 9%, 100% { opacity: 0; }
+      16%, 90% { opacity: 1; }
+      97% { opacity: 0; }
+    }
+    @keyframes ap-tag-late {
+      0%, 52%, 100% { opacity: 0; }
+      63%, 90% { opacity: 1; }
+      97% { opacity: 0; }
+    }
+    @keyframes ap-tag-pet {
+      0%, 29%, 100% { opacity: 0; }
+      40%, 91% { opacity: 1; }
+      98% { opacity: 0; }
+    }
+    @keyframes ap-tag-spect {
+      0%, 4%, 25%, 36%, 55%, 67%, 89%, 100% { opacity: 0; }
+      11%, 23%, 43%, 52%, 74%, 85% { opacity: 1; }
     }
 
     /* Publications */
@@ -1043,6 +1072,8 @@
       <circle class="ap-flash ap-pet-flash" cx="145" cy="112" r="6"/>
       <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112H62"/>
       <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112h51"/>
+      <text class="ap-photon-tag ap-tag-pet" x="74" y="106">γ</text>
+      <text class="ap-photon-tag ap-tag-pet" x="183" y="106">γ</text>
       <g class="ap-pet-lines" fill="none" stroke-width="1.1">
         <path class="ap-line-a" d="M90.3 57.3L183.7 150.7"/>
         <path class="ap-line-b" d="M90.3 166.7L183.7 73.3"/>
@@ -1096,6 +1127,7 @@
           <rect class="ap-solid" x="175" y="37" width="90" height="23"/>
           <path class="ap-line" d="M185 37v23m10-23v23m10-23v23m10-23v23m10-23v23m10-23v23m10-23v23m10-23v23"/>
           <path class="ap-flow ap-spect-ray" pathLength="1" d="M220 114V33"/>
+          <text class="ap-photon-tag ap-tag-spect" x="226" y="83">γ</text>
           <path class="ap-guide" d="M217 114 245 60"/>
         </g>
       </g>
@@ -1144,12 +1176,19 @@
           <circle class="ap-guide ap-zoom-origin" cx="155" cy="99" r="9"/>
         </g>
         <path class="ap-flow ap-pas-prompt" pathLength="1" d="M124 111H66"/>
+        <text class="ap-photon-tag ap-tag-early" x="72" y="106">γ</text>
         <path class="ap-flow ap-pas-gamma" pathLength="1" d="M145 103l48 8"/>
+        <text class="ap-photon-tag ap-tag-late" x="180" y="103">γ</text>
         <text x="40" y="167" text-anchor="middle">Start</text>
         <text x="219" y="167" text-anchor="middle">Stop</text>
-        <text class="ap-sandwich-label" x="125" y="186" text-anchor="middle">Sample · Source · Sample</text>
+        <path class="ap-stack-leaders" d="M94 71l9 19m23-32 2 25m36-12-7 16"/>
+        <g class="ap-sandwich-label" text-anchor="middle">
+          <text x="89" y="68">Sample</text>
+          <text x="125" y="54">Source</text>
+          <text x="169" y="68">Sample</text>
+        </g>
       </g>
-      <path class="ap-guide ap-zoom-guide" d="M150 99l47-52h72"/>
+      <path class="ap-guide ap-zoom-guide" d="M150 99l34-1 19-51h66"/>
       <g class="ap-atomic-view">
         <rect class="ap-image-panel" x="269" y="17" width="193" height="171" rx="8"/>
         <text x="365.5" y="39" text-anchor="middle">Atomic-scale view</text>
@@ -1207,6 +1246,7 @@
       <path class="ap-matter" d="M130 71l94-39 99 39-94 40zM130 71v72l99 42 94-42V71M229 111v74"/>
       <path class="ap-guide" d="M178 51l99 40v71m-49 23v-73m-50-20v71"/>
       <path class="ap-flow ap-early" pathLength="1" d="M70 47l118 65 63-25 85 29"/>
+      <text class="ap-photon-tag ap-tag-early" x="104" y="58">γ</text>
       <circle class="ap-point ap-hit" cx="188" cy="112" r="4"/>
       <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M188 112l21 23-17 24m-4-47 8 31 41 25m-49-56 35 13 51 25m-86-38 52-4 62 30"/>
       <text x="53" y="35">Gamma ray</text>
@@ -1226,7 +1266,8 @@
       <path class="ap-flow ap-early" pathLength="1" d="M184 20l35 78"/>
       <circle class="ap-point ap-hit" cx="220" cy="100" r="4"/>
       <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M220 100l-13 25 2 35m11-60v60m0-60 13 25-2 35"/>
-      <text x="93" y="31">Gamma ray</text>
+      <text class="ap-photon-tag ap-tag-early" x="183" y="49">γ</text>
+      <text class="ap-light-tag ap-tag-late" x="248" y="142">Light</text>
       <text x="330" y="109">Crystals</text>
       <text x="330" y="174">SiPM array</text>
       <text x="220" y="220" text-anchor="middle">Radiation → light → electrical pulse</text>
@@ -1235,7 +1276,7 @@
 
   <template id="principle-readout">
     <p id="principle-summary">The readout electronics turn a sensor pulse into event data. A threshold crossing supplies a time mark, while the pulse size can be used to estimate deposited energy.</p>
-    <svg class="principle-figure" viewBox="0 0 480 242" role="img" aria-label="A simplified front-end amplifier schematic and a readout PCB flank a pulse diagram. The pulse crosses a threshold, marking its time.">
+    <svg class="principle-figure" viewBox="0 0 480 242" role="img" aria-label="A front-end circuit and PCB layout on the left feed the pulse diagram on the right. The threshold crossing marks the pulse time.">
       <g class="ap-line" stroke-linecap="round" stroke-linejoin="round">
         <path d="M45 94v54l45-27z"/>
         <path d="M17 108h28m45 13h23M30 108V83h11l4-5 5 10 5-10 5 10 5-10 4 5h34v38"/>
@@ -1244,28 +1285,30 @@
       </g>
       <circle class="ap-point" cx="30" cy="108" r="2.1"/>
 
-      <path class="ap-line" d="M140 53v120h197"/>
-      <path class="ap-guide" d="M143 118h190M190 118v55"/>
-      <path class="ap-flow ap-early" pathLength="1" d="M146 166h25c10 0 15-27 19-48 7-36 13-59 26-59 11 0 17 18 29 41 18 32 48 60 87 66"/>
-      <circle class="ap-point ap-hit" cx="190" cy="118" r="3.7"/>
-      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M216 59h16m-8 0v108m-8 0h16"/>
-      <text x="333" y="111" text-anchor="end">Threshold</text>
-      <text x="190" y="192" text-anchor="middle">Time mark</text>
-
-      <rect class="ap-matter" x="359" y="68" width="106" height="101" rx="8"/>
-      <g class="ap-line" stroke-linejoin="round" stroke-linecap="round">
-        <rect class="ap-slab" x="394" y="101" width="34" height="33" rx="3"/>
-        <rect class="ap-solid" x="369" y="98" width="10" height="39" rx="2"/>
-        <rect class="ap-solid" x="448" y="95" width="8" height="48" rx="2"/>
-        <path d="M379 106h10l5 5m-15 7h15m-15 11h11l4-5M428 108h8l6-6h6m-20 14h20m-20 9h10l6 7h4M403 101V88h-9m23 13V88h9m-20 46v16h-15m25-16v16h12"/>
-        <circle cx="367" cy="77" r="2.1"/><circle cx="457" cy="77" r="2.1"/>
-        <circle cx="367" cy="159" r="2.1"/><circle cx="457" cy="159" r="2.1"/>
+      <g class="ap-readout-pcb" transform="translate(-196 12) scale(.9)">
+        <rect class="ap-matter" x="359" y="68" width="106" height="101" rx="8"/>
+        <g class="ap-line" stroke-linejoin="round" stroke-linecap="round">
+          <rect class="ap-slab" x="394" y="101" width="34" height="33" rx="3"/>
+          <rect class="ap-solid" x="369" y="98" width="10" height="39" rx="2"/>
+          <rect class="ap-solid" x="448" y="95" width="8" height="48" rx="2"/>
+          <path d="M379 106h10l5 5m-15 7h15m-15 11h11l4-5M428 108h8l6-6h6m-20 14h20m-20 9h10l6 7h4M403 101V88h-9m23 13V88h9m-20 46v16h-15m25-16v16h12"/>
+          <circle cx="367" cy="77" r="2.1"/><circle cx="457" cy="77" r="2.1"/>
+          <circle cx="367" cy="159" r="2.1"/><circle cx="457" cy="159" r="2.1"/>
+        </g>
+        <circle class="ap-point" cx="400" cy="107" r="1.8"/>
       </g>
-      <circle class="ap-point" cx="400" cy="107" r="1.8"/>
-
-      <text class="ap-readout-context" x="65" y="220" text-anchor="middle">Front-end circuit</text>
-      <text x="239" y="220" text-anchor="middle">Pulse timing</text>
-      <text class="ap-readout-context" x="411" y="220" text-anchor="middle">PCB layout</text>
+      <g class="ap-readout-pulse" transform="translate(106 0)">
+        <path class="ap-line" d="M140 53v120h197"/>
+        <path class="ap-guide" d="M143 118h190M190 118v55"/>
+        <path class="ap-flow ap-early" pathLength="1" d="M146 166h25c10 0 15-27 19-48 7-36 13-59 26-59 11 0 17 18 29 41 18 32 48 60 87 66"/>
+        <circle class="ap-point ap-hit" cx="190" cy="118" r="3.7"/>
+        <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M216 59h16m-8 0v108m-8 0h16"/>
+        <text x="333" y="111" text-anchor="end">Threshold</text>
+        <text x="190" y="192" text-anchor="middle">Time mark</text>
+      </g>
+      <text class="ap-readout-context" x="65" y="220" text-anchor="middle">Circuit</text>
+      <text class="ap-readout-context" x="175" y="220" text-anchor="middle">PCB layout</text>
+      <text x="345" y="220" text-anchor="middle">Pulse timing</text>
     </svg>
   </template>
 
