@@ -154,6 +154,156 @@
       .technologies { grid-template-columns: minmax(0, 1fr); }
     }
 
+    /* Research principle cards */
+    .research-card { position: relative; }
+    .explain-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: .45em;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .explain-trigger::after { content: ""; position: absolute; inset: 0; }
+    .explain-trigger svg { flex: none; color: var(--accent); }
+    .explain-trigger:hover { color: var(--accent); }
+    .research-papers a { position: relative; z-index: 1; }
+    @supports selector(html:has(dialog[open])) {
+      html { scrollbar-gutter: stable; }
+      html:has(.principle-dialog[open]) { overflow: hidden; }
+    }
+
+    .principle-dialog {
+      width: min(640px, calc(100% - 32px));
+      max-width: none;
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 16px;
+      background: rgba(250, 252, 252, .91);
+      color: var(--ink);
+      box-shadow: 0 22px 64px rgba(22, 45, 56, .25);
+      backdrop-filter: blur(14px);
+      overscroll-behavior: contain;
+    }
+    .principle-dialog::backdrop {
+      background: rgba(21, 39, 48, .28);
+      backdrop-filter: blur(4px);
+    }
+    .principle-shell { padding: clamp(16px, 4vw, 28px); }
+    .principle-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .principle-header h2 { font-size: clamp(22px, 4vw, 31px); }
+    .principle-close {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .72);
+      color: var(--accent-deep);
+      cursor: pointer;
+    }
+    .principle-close:hover { background: #fff; }
+    .principle-content p { margin: 0 0 15px; font-size: 16px; line-height: 1.5; }
+    .principle-figure {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #ccd9dc;
+      border-radius: 10px;
+      background: rgba(241, 247, 247, .88);
+      color: #275365;
+    }
+    .principle-figure text { fill: #214451; font: 14px var(--sans); }
+    .ap-line { fill: none; stroke: currentColor; stroke-width: 1.4; }
+    .ap-guide { fill: none; stroke: #72929d; stroke-width: 1.2; }
+    .ap-guide { stroke-dasharray: 4 5; }
+    .ap-matter { fill: #e5eeed; stroke: #628894; stroke-width: 1.25; stroke-linejoin: round; }
+    .ap-solid { fill: #f8fbfb; stroke: currentColor; stroke-width: 1.4; }
+    .ap-slab { fill: #a5c9cb; stroke: currentColor; stroke-width: 1.4; }
+    .ap-void { fill: #fafcfc; stroke: #974b25; stroke-width: 1.4; }
+    .ap-point { fill: #a0522c; }
+    .ap-flow { fill: none; stroke: #a0522c; stroke-width: 2.35; stroke-linecap: round; stroke-linejoin: round; }
+    .ap-secondary { stroke: #276e78; }
+    .ap-camera { transform-box: view-box; transform-origin: 220px 119px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .principle-dialog[open] .ap-flow { stroke-dasharray: 1; animation: ap-draw 4.8s linear infinite; }
+      .principle-dialog[open] .ap-early { animation-name: ap-draw-early; }
+      .principle-dialog[open] .ap-middle { animation-name: ap-draw-middle; }
+      .principle-dialog[open] .ap-late { animation-name: ap-draw-late; }
+      .principle-dialog[open] :is(.ap-hit, .ap-pas-stop) { animation: ap-mark 4.8s ease infinite; }
+      .principle-dialog[open] .ap-pas-stop { animation-name: ap-mark-late; }
+      .principle-dialog[open] .ap-camera { animation: ap-sweep 4.8s ease-in-out infinite; }
+      .principle-dialog[open] .ap-spect-ray { animation: ap-project 4.8s linear infinite; }
+      .principle-dialog[open] .ap-align-left { animation: ap-shift-left 4.8s ease-in-out infinite; }
+      .principle-dialog[open] .ap-align-right { animation: ap-shift-right 4.8s ease-in-out infinite; }
+    }
+    @keyframes ap-draw {
+      0%, 8%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      9% { opacity: 1; }
+      48%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      97% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes ap-draw-early {
+      0%, 8%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      9% { opacity: 1; }
+      37%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      97% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes ap-draw-middle {
+      0%, 34%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      35% { opacity: 1; }
+      57%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      97% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes ap-draw-late {
+      0%, 51%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      52% { opacity: 1; }
+      73%, 90% { stroke-dashoffset: 0; opacity: 1; }
+      97% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes ap-mark {
+      0%, 35%, 100% { opacity: .45; }
+      46%, 88% { opacity: 1; }
+    }
+    @keyframes ap-mark-late {
+      0%, 68%, 100% { opacity: .45; }
+      77%, 88% { opacity: 1; }
+    }
+    @keyframes ap-sweep {
+      0%, 27%, 100% { transform: rotate(-30deg); }
+      33%, 56% { transform: rotate(0deg); }
+      64%, 90% { transform: rotate(30deg); }
+    }
+    @keyframes ap-project {
+      0%, 3%, 26%, 35%, 55%, 66%, 89%, 100% { stroke-dashoffset: 1; opacity: 0; }
+      4%, 36%, 67% { opacity: 1; }
+      15%, 22%, 48%, 52%, 79%, 85% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes ap-shift-left {
+      0%, 58%, 100% { transform: translateX(-13px); }
+      76%, 94% { transform: translateX(0); }
+    }
+    @keyframes ap-shift-right {
+      0%, 58%, 100% { transform: translateX(13px); }
+      76%, 94% { transform: translateX(0); }
+    }
+    @media (max-width: 480px) {
+      .principle-content p { font-size: 15px; }
+      .principle-figure text { font-size: 16px; }
+    }
+    @media print { .explain-trigger svg, .principle-dialog { display: none !important; } }
+
+
     /* Publications */
     .pub-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 12px; }
     .pub-heading p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -288,7 +438,7 @@
         <div class="directions">
           <article class="research-card direction">
             <div>
-              <h3>PET</h3>
+              <h3><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="PET: view principle" data-principle="pet" data-principle-title="PET">PET<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h3>
               <p class="expansion">Positron Emission Tomography</p>
               <p class="focus">Time-of-flight and depth encoding in PET detectors.</p>
               <ul class="research-papers" aria-label="Selected publications">
@@ -329,7 +479,7 @@
 
           <article class="research-card direction">
             <div>
-              <h3>SPECT</h3>
+              <h3><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="SPECT: view principle" data-principle="spect" data-principle-title="SPECT">SPECT<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h3>
               <p class="expansion">Single-Photon Emission Computed Tomography</p>
               <p class="focus">High-resolution detectors for preclinical coincidence SPECT.</p>
               <ul class="research-papers" aria-label="Selected publications">
@@ -359,7 +509,7 @@
 
           <article class="research-card direction">
             <div>
-              <h3>PAS</h3>
+              <h3><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="PAS: view principle" data-principle="pas" data-principle-title="Positron Annihilation Spectroscopy">PAS<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h3>
               <p class="expansion">Positron Annihilation Spectroscopy</p>
               <p class="focus">Positron annihilation spectroscopy for defect studies.</p>
               <ul class="research-papers" aria-label="Selected publications">
@@ -430,7 +580,7 @@
                 <circle class="hit" cx="60" cy="43" r="3.4"/>
               </g>
             </svg>
-            <h4>Geant4 Simulation</h4>
+            <h4><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="Geant4 Simulation: view principle" data-principle="geant4" data-principle-title="Geant4 Simulation">Geant4 Simulation<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h4>
             <p class="focus">Particle and optical photon transport in detector models.</p>
           </article>
           <article class="research-card technology">
@@ -445,7 +595,7 @@
                 <path fill="none" d="M71 51L71 67 M41.25 27L83.25 46L83.25 62 M88.5 16.75L39.5 36.75L39.5 52.75 M53.5 22L95.5 41L95.5 57 M99 21.5L50 41.5L50 57.5 M65.75 17L107.75 36L107.75 52 M109.5 26.25L60.5 46.25L60.5 62.25"/>
               </g>
             </svg>
-            <h4>Radiation Detectors</h4>
+            <h4><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="Radiation Detectors: view principle" data-principle="detectors" data-principle-title="Radiation Detectors">Radiation Detectors<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h4>
             <p class="focus">Pixelated scintillators and SiPM arrays.</p>
             <ul class="research-papers" aria-label="Selected publications">
               <li><a href="#j2" title="High spatial resolution dual-ended readout PET detector based on continuous resistive layer silicon photomultiplier" aria-label="J2. High spatial resolution dual-ended readout PET detector based on continuous resistive layer silicon photomultiplier">[J2]</a></li>
@@ -464,7 +614,7 @@
                 <circle class="hit" cx="41" cy="46" r="3"/><circle class="hit" cx="94" cy="46" r="3"/>
               </g>
             </svg>
-            <h4>Readout Electronics</h4>
+            <h4><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="Readout Electronics: view principle" data-principle="readout" data-principle-title="Readout Electronics">Readout Electronics<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h4>
             <p class="focus">SiPM front ends for precision timing and energy measurement.</p>
             <ul class="research-papers" aria-label="Selected publications">
               <li><a href="#j15" title="Multiple time-over-threshold readout electronics for fast timing and energy resolving in a SiPM-based positron annihilation lifetime spectrometer" aria-label="J15. Multiple time-over-threshold readout electronics for fast timing and energy resolving in a SiPM-based positron annihilation lifetime spectrometer">[J15]</a></li>
@@ -481,7 +631,7 @@
                 <path class="accent" d="M83 24H73m4-4-4 4 4 4"/>
               </g>
             </svg>
-            <h4>Signal Processing</h4>
+            <h4><button class="explain-trigger" type="button" aria-haspopup="dialog" aria-label="Signal Processing: view principle" data-principle="processing" data-principle-title="Signal Processing">Signal Processing<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="8" cy="8" r="6.6"/><path d="m6.6 5.2 4.3 2.8-4.3 2.8Z"/></svg></button></h4>
             <p class="focus">Timing calibration and multiparameter event discrimination.</p>
             <ul class="research-papers" aria-label="Selected publications">
               <li><a href="#j6" title="A Time-Walk and Timing-Shift Correction Method for Dual-Ended Readout TOF-DOI PET Detectors" aria-label="J6. A Time-Walk and Timing-Shift Correction Method for Dual-Ended Readout TOF-DOI PET Detectors">[J6]</a></li>
@@ -687,6 +837,165 @@
     <!-- Teaching and contact sections can be added after their public details are confirmed. -->
   </main>
 
+  <dialog class="principle-dialog" aria-labelledby="principle-title" aria-describedby="principle-summary">
+    <div class="principle-shell">
+      <header class="principle-header">
+        <h2 id="principle-title"></h2>
+        <button class="principle-close" type="button" aria-label="Close principle card" autofocus>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </header>
+      <div class="principle-content"></div>
+    </div>
+  </dialog>
+
+  <template id="principle-pet">
+    <p id="principle-summary">When a positron annihilates, two photons travel in nearly opposite directions. A detector ring records both hits in coincidence and uses them to estimate a line along which the event occurred.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A photon pair travels from the event to opposite sides of the PET detector ring.">
+      <g transform="translate(100 2) scale(1.08)">
+        <defs><path id="principle-pet-module" d="M97.38 30.17 A80 80 0 0 1 124.62 30.17 L122.40 42.98 A67 67 0 0 0 99.60 42.98Z"/></defs>
+        <g fill="#f7fbfb" stroke="currentColor" stroke-width="1.2">
+          <use href="#principle-pet-module" transform="rotate(0 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(22.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(45 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(67.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(90 111 109)" class="ap-slab ap-hit"/>
+          <use href="#principle-pet-module" transform="rotate(112.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(135 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(157.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(180 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(202.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(225 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(247.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(270 111 109)" class="ap-slab ap-hit"/>
+          <use href="#principle-pet-module" transform="rotate(292.5 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(315 111 109)"/>
+          <use href="#principle-pet-module" transform="rotate(337.5 111 109)"/>
+        </g>
+        <path class="ap-guide" d="M44 109h134"/>
+        <circle class="ap-point" cx="101" cy="109" r="4"/>
+        <path class="ap-flow ap-early" pathLength="1" d="M97 109H44"/>
+        <path class="ap-flow ap-early" pathLength="1" d="M105 109h73"/>
+        <text x="70" y="93" text-anchor="middle">511 keV</text>
+        <text x="145" y="93" text-anchor="middle">511 keV</text>
+      </g>
+      <path class="ap-guide" d="M305 55l-27 7"/>
+      <text x="314" y="59">Detector ring</text>
+      <text x="220" y="224" text-anchor="middle">One photon pair → one line of response</text>
+    </svg>
+  </template>
+
+  <template id="principle-spect">
+    <p id="principle-summary">A collimator selects gamma rays that arrive from a given direction. A gamma camera collects projections from several angles to reconstruct the tracer distribution. Coincidence SPECT additionally uses photon pairs from a cascade.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A gamma camera moves around a section of the body. Only the photon aligned with a collimator hole reaches the detector.">
+      <circle class="ap-matter" cx="220" cy="119" r="36"/>
+      <circle class="ap-guide" cx="220" cy="119" r="91"/>
+      <circle class="ap-point" cx="220" cy="119" r="4"/>
+      <g class="ap-camera">
+        <rect class="ap-slab ap-hit" x="173" y="19" width="94" height="14" rx="3"/>
+        <rect class="ap-solid" x="173" y="37" width="94" height="23" rx="2"/>
+        <path class="ap-line" d="M184 37v23m12-23v23m12-23v23m24-23v23m12-23v23m12-23v23"/>
+        <path class="ap-flow ap-spect-ray" pathLength="1" d="M220 114V33"/>
+        <path class="ap-guide" d="M217 114l31-54"/>
+      </g>
+      <text x="18" y="48">Collimator</text>
+      <path class="ap-guide" d="M102 43l67 7"/>
+      <text x="283" y="29">Gamma camera</text>
+      <text x="220" y="226" text-anchor="middle">Projections from different angles</text>
+    </svg>
+  </template>
+
+  <template id="principle-pas">
+    <p id="principle-summary">In a positron lifetime measurement, a prompt signal marks positron emission and an annihilation signal marks its disappearance. Lifetimes measured across many events help probe defects such as vacancies.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A prompt gamma gives the start signal. A later annihilation gamma gives the stop signal.">
+      <rect class="ap-slab ap-hit" x="72" y="33" width="35" height="58" rx="5"/>
+      <rect class="ap-slab ap-pas-stop" x="333" y="33" width="35" height="58" rx="5"/>
+      <rect class="ap-matter" x="190" y="33" width="62" height="58" rx="6"/>
+      <circle class="ap-point" cx="208" cy="62" r="3.8"/>
+      <circle class="ap-void" cx="233" cy="62" r="7"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M203 62H107"/>
+      <path class="ap-flow ap-middle" pathLength="1" d="M213 62h14"/>
+      <path class="ap-flow ap-late" pathLength="1" d="M240 62h93"/>
+      <text x="89" y="115" text-anchor="middle">Start</text>
+      <text x="221" y="115" text-anchor="middle">Sample</text>
+      <text x="351" y="115" text-anchor="middle">Stop</text>
+      <path class="ap-line" d="M71 171h297"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M121 171h12l5-25 7 25h15"/>
+      <path class="ap-flow ap-late" pathLength="1" d="M286 171h12l5-25 7 25h15"/>
+      <path class="ap-flow ap-late" pathLength="1" d="M138 187v9h165v-9"/>
+      <text x="220" y="224" text-anchor="middle">Time between signals = lifetime</text>
+    </svg>
+  </template>
+
+  <template id="principle-geant4">
+    <p id="principle-summary">A Geant4 model tracks particles through a virtual detector and samples their interactions. Repeating the simulation estimates how the detector responds over many events.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="An incoming gamma ray crosses a model crystal, scatters, and produces optical photon tracks after depositing energy.">
+      <path class="ap-matter" d="M130 71l94-39 99 39-94 40zM130 71v72l99 42 94-42V71M229 111v74"/>
+      <path class="ap-guide" d="M178 51l99 40v71m-49 23v-73m-50-20v71"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M70 47l118 65 63-25 85 29"/>
+      <circle class="ap-point ap-hit" cx="188" cy="112" r="4"/>
+      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M188 112l21 23-17 24m-4-47 8 31 41 25m-49-56 35 13 51 25m-86-38 52-4 62 30"/>
+      <text x="53" y="35">Gamma ray</text>
+      <text x="343" y="121">Scatter</text>
+      <text x="220" y="220" text-anchor="middle">Sample an interaction → follow the tracks</text>
+    </svg>
+  </template>
+
+  <template id="principle-detectors">
+    <p id="principle-summary">A gamma ray can deposit energy in a scintillator and produce a brief flash of light. A SiPM at one end of the crystal converts the light into an electrical pulse.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A gamma ray interacts in one crystal of an array. Scintillation light reaches the SiPM array at the bottom.">
+      <rect class="ap-solid" x="119" y="61" width="202" height="93" rx="3"/>
+      <path class="ap-line" d="M160 61v93m40-93v93m40-93v93m40-93v93"/>
+      <rect class="ap-slab" x="119" y="160" width="202" height="17" rx="3"/>
+      <path class="ap-line" d="M160 160v17m40-17v17m40-17v17m40-17v17"/>
+      <rect class="ap-slab ap-hit" x="200" y="160" width="40" height="17" rx="2"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M184 20l35 78"/>
+      <circle class="ap-point ap-hit" cx="220" cy="100" r="4"/>
+      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M220 100l-13 25 2 35m11-60v60m0-60 13 25-2 35"/>
+      <text x="93" y="31">Gamma ray</text>
+      <text x="330" y="109">Crystals</text>
+      <text x="330" y="174">SiPM array</text>
+      <text x="220" y="220" text-anchor="middle">Radiation → light → electrical pulse</text>
+    </svg>
+  </template>
+
+  <template id="principle-readout">
+    <p id="principle-summary">The readout electronics turn a sensor pulse into event data. A threshold crossing supplies a time mark, while the pulse size can be used to estimate deposited energy.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A detector pulse crosses a threshold. The electronics record its time and estimate energy from the pulse size.">
+      <path class="ap-line" d="M67 45v129h303"/>
+      <path class="ap-guide" d="M72 117h270"/>
+      <path class="ap-guide" d="M141 118v56"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M76 167h42c15 0 18-29 23-50 8-36 19-62 35-62 19 0 25 18 44 43 24 33 73 64 140 69"/>
+      <circle class="ap-point ap-hit" cx="141" cy="117" r="4.5"/>
+      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M176 56h20m-10 0v110m-10 0h20"/>
+      <text x="270" y="109">Threshold</text>
+      <text x="140" y="199" text-anchor="middle">Time mark</text>
+      <text x="202" y="53">Pulse size</text>
+      <text x="368" y="198" text-anchor="end">Time →</text>
+    </svg>
+  </template>
+
+  <template id="principle-processing">
+    <p id="principle-summary">Larger pulses can cross the same threshold earlier than smaller ones. A calibration estimates this timing bias from pulse size so the event time can be corrected.</p>
+    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="Two pulses cross the same threshold at different times. Calibration aligns the corrected event time marks.">
+      <text x="116" y="40" text-anchor="middle">Threshold crossings</text>
+      <path class="ap-line" d="M27 68v100h177"/>
+      <path class="ap-guide" d="M30 118h172"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M34 167h23q16 0 30-49 12-44 29-44 15 0 36 52 13 33 46 41"/>
+      <path class="ap-flow ap-early ap-secondary" pathLength="1" d="M34 167h23q27 0 49-49 10-22 21-22 12 0 24 26 16 32 47 45"/>
+      <circle class="ap-point ap-hit" cx="87" cy="118" r="3.7"/>
+      <circle class="ap-point ap-hit" cx="106" cy="118" r="3.7"/>
+      <path class="ap-guide" d="M87 124v44m19-44v44"/>
+      <path class="ap-line" d="M217 116h25m-6-6 6 6-6 6"/>
+      <text x="336" y="40" text-anchor="middle">Corrected event times</text>
+      <path class="ap-line" d="M266 68v100h154"/>
+      <path class="ap-guide" d="M336 90v78"/>
+      <g class="ap-align-left"><path class="ap-flow ap-middle" pathLength="1" d="M336 101v23"/></g>
+      <g class="ap-align-right"><path class="ap-flow ap-middle ap-secondary" pathLength="1" d="M336 131v23"/></g>
+      <text x="220" y="219" text-anchor="middle">Measure the bias → adjust the event time</text>
+    </svg>
+  </template>
+
   <footer>
     <div class="wrap">
       <span>Haibo Wang</span>
@@ -747,6 +1056,28 @@
       }
       window.addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
       update();
+    })();
+  </script>
+  <script>
+    (() => {
+      const dialog = document.querySelector('.principle-dialog');
+      const heading = dialog.querySelector('#principle-title');
+      const content = dialog.querySelector('.principle-content');
+      const closeButton = dialog.querySelector('.principle-close');
+
+      document.getElementById('research').addEventListener('click', event => {
+        const trigger = event.target.closest('.explain-trigger');
+        if (!trigger) return;
+        const template = document.getElementById('principle-' + trigger.dataset.principle);
+        heading.textContent = trigger.dataset.principleTitle;
+        content.replaceChildren(template.content.cloneNode(true));
+        dialog.showModal();
+      });
+
+      closeButton.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
     })();
   </script>
   <!-- Shared page-view counter. Keep its key stable across query strings and deployments. -->
