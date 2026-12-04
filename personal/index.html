@@ -414,6 +414,19 @@
     }
 
     .ap-pet-detail { display: none; color: #315b69; }
+    .principle-figure .ap-sandwich-label { font-size: 11px; }
+    .principle-figure .ap-readout-context { font-size: 13px; }
+    .principle-figure .ap-processing-note { font-size: 12px; }
+    .ap-data-rows { fill: none; stroke: #527e8b; stroke-width: 2; }
+    .ap-data-sweep { fill: #a4cdd0; opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .principle-dialog[open] .ap-data-sweep { animation: ap-stream 1.6s linear infinite; }
+    }
+    @keyframes ap-stream {
+      0% { transform: translateY(0); opacity: 0; }
+      13%, 85% { opacity: .4; }
+      100% { transform: translateY(82px); opacity: 0; }
+    }
     .ap-lattice { fill: none; stroke: #97b1b8; stroke-width: .9; }
     .ap-lattice-atoms { fill: #779eaa; stroke: #3b6775; stroke-width: .9; }
     .ap-pas-macro-positron { transform: translate(8.7px, -4px); }
@@ -1134,7 +1147,7 @@
         <path class="ap-flow ap-pas-gamma" pathLength="1" d="M145 103l48 8"/>
         <text x="40" y="167" text-anchor="middle">Start</text>
         <text x="219" y="167" text-anchor="middle">Stop</text>
-        <text x="125" y="186" text-anchor="middle">Sample · Source · Sample</text>
+        <text class="ap-sandwich-label" x="125" y="186" text-anchor="middle">Sample · Source · Sample</text>
       </g>
       <path class="ap-guide ap-zoom-guide" d="M150 99l47-52h72"/>
       <g class="ap-atomic-view">
@@ -1222,38 +1235,81 @@
 
   <template id="principle-readout">
     <p id="principle-summary">The readout electronics turn a sensor pulse into event data. A threshold crossing supplies a time mark, while the pulse size can be used to estimate deposited energy.</p>
-    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="A detector pulse crosses a threshold. The electronics record its time and estimate energy from the pulse size.">
-      <path class="ap-line" d="M67 45v129h303"/>
-      <path class="ap-guide" d="M72 117h270"/>
-      <path class="ap-guide" d="M141 118v56"/>
-      <path class="ap-flow ap-early" pathLength="1" d="M76 167h42c15 0 18-29 23-50 8-36 19-62 35-62 19 0 25 18 44 43 24 33 73 64 140 69"/>
-      <circle class="ap-point ap-hit" cx="141" cy="117" r="4.5"/>
-      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M176 56h20m-10 0v110m-10 0h20"/>
-      <text x="270" y="109">Threshold</text>
-      <text x="140" y="199" text-anchor="middle">Time mark</text>
-      <text x="202" y="53">Pulse size</text>
-      <text x="368" y="198" text-anchor="end">Time →</text>
+    <svg class="principle-figure" viewBox="0 0 480 242" role="img" aria-label="A simplified front-end amplifier schematic and a readout PCB flank a pulse diagram. The pulse crosses a threshold, marking its time.">
+      <g class="ap-line" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M45 94v54l45-27z"/>
+        <path d="M17 108h28m45 13h23M30 108V83h11l4-5 5 10 5-10 5 10 5-10 4 5h34v38"/>
+        <path d="M45 134H31v16m-7 0h14m-11 4h8m-6 4h4"/>
+        <path d="M51 108h8m-8 26h8m-4-4v8"/>
+      </g>
+      <circle class="ap-point" cx="30" cy="108" r="2.1"/>
+
+      <path class="ap-line" d="M140 53v120h197"/>
+      <path class="ap-guide" d="M143 118h190M190 118v55"/>
+      <path class="ap-flow ap-early" pathLength="1" d="M146 166h25c10 0 15-27 19-48 7-36 13-59 26-59 11 0 17 18 29 41 18 32 48 60 87 66"/>
+      <circle class="ap-point ap-hit" cx="190" cy="118" r="3.7"/>
+      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M216 59h16m-8 0v108m-8 0h16"/>
+      <text x="333" y="111" text-anchor="end">Threshold</text>
+      <text x="190" y="192" text-anchor="middle">Time mark</text>
+
+      <rect class="ap-matter" x="359" y="68" width="106" height="101" rx="8"/>
+      <g class="ap-line" stroke-linejoin="round" stroke-linecap="round">
+        <rect class="ap-slab" x="394" y="101" width="34" height="33" rx="3"/>
+        <rect class="ap-solid" x="369" y="98" width="10" height="39" rx="2"/>
+        <rect class="ap-solid" x="448" y="95" width="8" height="48" rx="2"/>
+        <path d="M379 106h10l5 5m-15 7h15m-15 11h11l4-5M428 108h8l6-6h6m-20 14h20m-20 9h10l6 7h4M403 101V88h-9m23 13V88h9m-20 46v16h-15m25-16v16h12"/>
+        <circle cx="367" cy="77" r="2.1"/><circle cx="457" cy="77" r="2.1"/>
+        <circle cx="367" cy="159" r="2.1"/><circle cx="457" cy="159" r="2.1"/>
+      </g>
+      <circle class="ap-point" cx="400" cy="107" r="1.8"/>
+
+      <text class="ap-readout-context" x="65" y="220" text-anchor="middle">Front-end circuit</text>
+      <text x="239" y="220" text-anchor="middle">Pulse timing</text>
+      <text class="ap-readout-context" x="411" y="220" text-anchor="middle">PCB layout</text>
     </svg>
   </template>
 
   <template id="principle-processing">
-    <p id="principle-summary">Larger pulses can cross the same threshold earlier than smaller ones. A calibration estimates this timing bias from pulse size so the event time can be corrected.</p>
-    <svg class="principle-figure" viewBox="0 0 440 244" role="img" aria-label="Two pulses cross the same threshold at different times. Calibration aligns the corrected event time marks.">
-      <text x="116" y="40" text-anchor="middle">Threshold crossings</text>
-      <path class="ap-line" d="M27 68v100h177"/>
-      <path class="ap-guide" d="M30 118h172"/>
-      <path class="ap-flow ap-early" pathLength="1" d="M34 167h23q16 0 30-49 12-44 29-44 15 0 36 52 13 33 46 41"/>
-      <path class="ap-flow ap-early ap-secondary" pathLength="1" d="M34 167h23q27 0 49-49 10-22 21-22 12 0 24 26 16 32 47 45"/>
-      <circle class="ap-point ap-hit" cx="87" cy="118" r="3.7"/>
-      <circle class="ap-point ap-hit" cx="106" cy="118" r="3.7"/>
-      <path class="ap-guide" d="M87 124v44m19-44v44"/>
-      <path class="ap-line" d="M217 116h25m-6-6 6 6-6 6"/>
-      <text x="336" y="40" text-anchor="middle">Corrected event times</text>
-      <path class="ap-line" d="M266 68v100h154"/>
-      <path class="ap-guide" d="M336 90v78"/>
-      <g class="ap-align-left"><path class="ap-flow ap-middle" pathLength="1" d="M336 101v23"/></g>
-      <g class="ap-align-right"><path class="ap-flow ap-middle ap-secondary" pathLength="1" d="M336 131v23"/></g>
-      <text x="220" y="219" text-anchor="middle">Measure the bias → adjust the event time</text>
+    <p id="principle-summary">Large batches of detector events carry channel, energy and time measurements. Calibration uses these inputs to estimate channel offsets and time walk, then applies the corrections to event times.</p>
+    <svg class="principle-figure" viewBox="0 0 480 244" role="img" aria-label="Many detector event records flow into calibration, where several parameters are used to correct event timing. A before-and-after plot shows the timing distribution.">
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <rect class="ap-matter" x="32" y="33" width="108" height="125" rx="5"/>
+        <rect class="ap-matter" x="25" y="40" width="108" height="125" rx="5"/>
+        <rect class="ap-solid" x="18" y="47" width="108" height="125" rx="5"/>
+        <path class="ap-guide" d="M55 59v100m35-100v100"/>
+        <path class="ap-data-rows" d="M29 68h13m20 0h18m20 0h15
+          M29 78h17m16 0h14m24 0h12 M29 88h13m20 0h16m22 0h15
+          M29 98h14m19 0h18m20 0h11 M29 108h17m16 0h13m25 0h15
+          M29 118h13m20 0h16m22 0h12 M29 128h16m17 0h13m25 0h15
+          M29 138h11m22 0h18m20 0h12 M29 148h15m18 0h15m23 0h15"/>
+        <path class="ap-data-sweep" d="M24 64h96v9H24z"/>
+      </g>
+
+      <path class="ap-flow ap-early" pathLength="1" d="M141 108h31m-6-5 6 5-6 5"/>
+      <rect class="ap-matter" x="177" y="57" width="116" height="103" rx="7"/>
+      <g class="ap-line" stroke-linecap="round">
+        <path d="M193 73v69h83"/>
+        <path d="M197 79q18 41 75 50"/>
+      </g>
+      <g fill="#276e78">
+        <circle cx="203" cy="89" r="2.4"/><circle cx="209" cy="105" r="2.4"/>
+        <circle cx="222" cy="110" r="2.4"/><circle cx="231" cy="121" r="2.4"/>
+        <circle cx="243" cy="122" r="2.4"/><circle cx="254" cy="128" r="2.4"/>
+        <circle cx="267" cy="127" r="2.4"/>
+      </g>
+      <path class="ap-flow ap-middle ap-secondary" pathLength="1" d="M197 79q18 41 75 50"/>
+      <path class="ap-flow ap-late" pathLength="1" d="M301 108h27m-6-5 6 5-6 5"/>
+
+      <path class="ap-line" d="M334 64v96h133"/>
+      <path class="ap-guide" d="M336 160c18-1 21-44 51-46 27-2 33 43 78 46"/>
+      <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M336 160c30 0 37-66 59-66 21 0 25 66 68 66"/>
+      <text class="ap-processing-note" x="400" y="180" text-anchor="middle">Before / after</text>
+
+      <text x="76" y="199" text-anchor="middle">Event stream</text>
+      <text class="ap-processing-note" x="76" y="220" text-anchor="middle">Channel · Energy · Time</text>
+      <text x="235" y="199" text-anchor="middle">Calibration</text>
+      <text class="ap-processing-note" x="235" y="220" text-anchor="middle">Offsets · Time walk</text>
+      <text x="400" y="199" text-anchor="middle">Corrected timing</text>
     </svg>
   </template>
 
