@@ -1275,8 +1275,8 @@
   </template>
 
   <template id="principle-readout">
-    <p id="principle-summary">The readout electronics turn a sensor pulse into event data. A threshold crossing supplies a time mark, while the pulse size can be used to estimate deposited energy.</p>
-    <svg class="principle-figure" viewBox="0 0 480 242" role="img" aria-label="A front-end circuit and PCB layout on the left feed the pulse diagram on the right. The threshold crossing marks the pulse time.">
+    <p id="principle-summary">The readout electronics turn a sensor pulse into event data. A threshold crossing supplies a time mark, while the pulse size can be used to estimate deposited energy. The times shown are illustrative for a shaped pulse.</p>
+    <svg class="principle-figure" viewBox="0 0 480 242" role="img" aria-label="A front-end circuit and PCB layout on the left feed the pulse diagram on the right. The threshold crossing marks the pulse time. An example rise time is 20 to 30 nanoseconds and the pulse width spans tens to hundreds of nanoseconds.">
       <g class="ap-line" stroke-linecap="round" stroke-linejoin="round">
         <path d="M45 94v54l45-27z"/>
         <path d="M17 108h28m45 13h23M30 108V83h11l4-5 5 10 5-10 5 10 5-10 4 5h34v38"/>
@@ -1304,11 +1304,13 @@
         <circle class="ap-point ap-hit" cx="190" cy="118" r="3.7"/>
         <path class="ap-flow ap-late ap-secondary" pathLength="1" d="M216 59h16m-8 0v108m-8 0h16"/>
         <text x="333" y="111" text-anchor="end">Threshold</text>
-        <text x="190" y="192" text-anchor="middle">Time mark</text>
+        <text x="190" y="189" text-anchor="middle">Time mark</text>
+        <path class="ap-line" d="M182 47v-5h25v5M191 196v8h62v-8"/>
+        <text class="ap-readout-context" x="239" y="34" text-anchor="middle">Rise time ≈ 20–30 ns</text>
+        <text class="ap-readout-context" x="239" y="224" text-anchor="middle">Pulse width: tens–hundreds of ns</text>
       </g>
       <text class="ap-readout-context" x="65" y="220" text-anchor="middle">Circuit</text>
       <text class="ap-readout-context" x="175" y="220" text-anchor="middle">PCB layout</text>
-      <text x="345" y="220" text-anchor="middle">Pulse timing</text>
     </svg>
   </template>
 
