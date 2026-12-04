@@ -314,8 +314,8 @@
     .ap-image-panel { fill: #dbe9e9; stroke: #8daeb4; }
     .ap-image-contour { fill: #edf4f4; stroke: #7c9da6; stroke-width: 1.15; }
     .principle-figure .ap-image-note { fill: #4b636f; font-size: 12px; }
-    .ap-pet-positron { transform: translate(-2px, -5.7px); }
-    .ap-pas-positron { transform: translate(29px, -1.2px); }
+    .ap-pet-positron { transform: translate(20px, 0); }
+    .ap-pas-positron { transform: translate(28px, -10.24px); }
 
     @media (prefers-reduced-motion: no-preference) {
       .principle-dialog[open] .ap-imaging .ap-flow,
@@ -344,8 +344,8 @@
     @keyframes ap-travel-pet {
       0%, 8%, 100% { transform: translate(0, 0); opacity: 0; }
       9% { opacity: 1; }
-      25% { transform: translate(-6px, -17px); opacity: 1; }
-      27%, 99% { transform: translate(-6px, -17px); opacity: 0; }
+      25% { transform: translate(61px, 0); opacity: 1; }
+      27%, 99% { transform: translate(61px, 0); opacity: 0; }
     }
     @keyframes ap-wait-electron {
       0%, 25% { opacity: 1; }
@@ -402,15 +402,47 @@
       98% { stroke-dashoffset: 0; opacity: 0; }
     }
     @keyframes ap-travel-pas {
-      0%, 7%, 100% { transform: translate(0, 0); opacity: 0; }
-      8% { opacity: 1; }
-      50% { transform: translate(70px, -3px); opacity: 1; }
-      53%, 99% { transform: translate(70px, -3px); opacity: 0; }
+      0%, 30%, 100% { transform: translate(0, 0); opacity: 0; }
+      31% { opacity: 1; }
+      50% { transform: translate(82px, -30px); opacity: 1; }
+      53%, 99% { transform: translate(82px, -30px); opacity: 0; }
     }
     @keyframes ap-flash-pas {
       0%, 47%, 100% { opacity: 0; }
       51% { opacity: 1; }
       59%, 99% { opacity: 0; }
+    }
+
+    .ap-pet-detail { display: none; color: #315b69; }
+    .ap-lattice { fill: none; stroke: #97b1b8; stroke-width: .9; }
+    .ap-lattice-atoms { fill: #779eaa; stroke: #3b6775; stroke-width: .9; }
+    .ap-pas-macro-positron { transform: translate(8.7px, -4px); }
+    .ap-atomic-view { transform-box: fill-box; transform-origin: left center; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .principle-dialog[open] .ap-pet-detail { display: block; animation: ap-pet-detail var(--ap-cycle) ease infinite; }
+      .principle-dialog[open] .ap-pas-macro-positron { animation: ap-pas-injection var(--ap-cycle) linear infinite; }
+      .principle-dialog[open] .ap-atomic-view { animation: ap-lattice-zoom var(--ap-cycle) ease infinite; }
+      .principle-dialog[open] :is(.ap-zoom-guide, .ap-zoom-origin) { animation: ap-zoom-link var(--ap-cycle) ease infinite; }
+    }
+    @keyframes ap-pet-detail {
+      0%, 58% { opacity: 1; }
+      76%, 99.9% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes ap-pas-injection {
+      0%, 10%, 100% { transform: translate(0,0); opacity: 0; }
+      11% { opacity: 1; }
+      35% { transform: translate(26px,-12px); opacity: 1; }
+      42%, 99% { transform: translate(26px,-12px); opacity: 0; }
+    }
+    @keyframes ap-lattice-zoom {
+      0%, 20%, 100% { opacity: .16; transform: scale(.92); }
+      34%, 94% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ap-zoom-link {
+      0%, 17%, 100% { opacity: .1; }
+      34%, 92% { opacity: 1; }
     }
 
     /* Publications */
@@ -959,8 +991,8 @@
   </dialog>
 
   <template id="principle-pet">
-    <p id="principle-summary">A radiotracer in the body emits a positron. It travels a short distance before annihilating with an electron. The detector ring records both photons in coincidence. Many such events are combined to reconstruct the tracer distribution.</p>
-    <svg class="principle-figure ap-imaging" viewBox="0 0 440 244" role="img" aria-label="Head-end view of a patient lying on the PET bed. Annihilation photons reach the detector ring. Multiple coincidence events contribute to a reconstructed image.">
+    <p id="principle-summary">A radiotracer in the body emits a positron. For ¹⁸F in water, the mean distance from emission to annihilation is about 0.6 mm. The ring detects the two annihilation photons, and many events are combined to reconstruct the tracer distribution.</p>
+    <svg class="principle-figure ap-imaging" viewBox="0 0 440 244" role="img" aria-label="Head-end view of a patient lying on the PET bed. A magnified inset shows the positron meeting an electron near the point marked in the body. Multiple photon pairs contribute to a reconstructed image.">
       <defs>
         <path id="principle-pet-scan-module" d="M115.9 35.1A78 78 0 0 1 142.1 35.1L140.3 45.9A67 67 0 0 0 117.7 45.9Z"/>
         <radialGradient id="principle-pet-uptake">
@@ -994,18 +1026,7 @@
         <path d="M116 132v-5c0-9 5-15 13-15s13 6 13 15v5c-4 4-22 4-26 0z" fill="#f7fbfb"/>
         <path d="M112 134q17 5 34 0" fill="none" stroke="#8aabb4"/>
       </g>
-      <path class="ap-positron-trail" d="M151 129L145 112"/>
-      <circle class="ap-point" cx="151" cy="129" r="2.5"/>
-      <g transform="translate(151 129)">
-        <g class="ap-pet-positron">
-          <circle class="ap-point" r="3"/>
-          <text class="ap-particle-label" x="-10" y="-7" text-anchor="end">e⁺</text>
-        </g>
-      </g>
-      <g class="ap-pet-electron">
-        <circle class="ap-void" cx="145" cy="112" r="3"/>
-        <text class="ap-particle-label" x="154" y="101">e⁻</text>
-      </g>
+      <circle class="ap-point" cx="145" cy="112" r="2.8"/>
       <circle class="ap-flash ap-pet-flash" cx="145" cy="112" r="6"/>
       <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112H62"/>
       <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112h51"/>
@@ -1026,7 +1047,21 @@
       </g>
       <text x="129" y="210" text-anchor="middle">Coincidence events</text>
       <text class="ap-image-note" x="129" y="229" text-anchor="middle">View from the head end</text>
-      <text x="347" y="210" text-anchor="middle">Imaging</text>
+      <g class="ap-pet-detail">
+        <path class="ap-guide" d="M151 106q52-55 131-30"/>
+        <path class="ap-positron-trail" d="M315 112h61"/>
+        <circle class="ap-void ap-pet-electron" cx="376" cy="112" r="4"/>
+        <g transform="translate(315 112)">
+          <g class="ap-pet-positron">
+            <circle class="ap-point" r="4"/>
+            <text class="ap-particle-label" x="-1" y="-13" text-anchor="middle">e⁺</text>
+          </g>
+        </g>
+        <text class="ap-particle-label ap-pet-electron" x="376" y="99" text-anchor="middle">e⁻</text>
+        <circle class="ap-flash ap-pet-flash" cx="376" cy="112" r="9"/>
+        <text x="347.5" y="154" text-anchor="middle">Magnified detail</text>
+      </g>
+      <text class="ap-result-image" x="347" y="210" text-anchor="middle">Imaging</text>
     </svg>
   </template>
 
@@ -1073,34 +1108,82 @@
   </template>
 
   <template id="principle-pas">
-    <p id="principle-summary">A positron enters the sample and eventually annihilates with an electron. A prompt signal marks its emission and an annihilation photon marks the stop. In many solids, positron lifetimes are on the order of <strong>hundreds of picoseconds</strong>. These lifetimes help reveal defects such as vacancies.</p>
-    <svg class="principle-figure ap-pas-sequence" viewBox="0 0 440 244" role="img" aria-label="A source emits a positron into a material sample. A prompt gamma starts the timing, and an annihilation gamma stops it.">
-      <rect class="ap-slab ap-pas-start" x="72" y="44" width="35" height="58" rx="5"/>
-      <rect class="ap-slab ap-pas-stop" x="333" y="44" width="35" height="58" rx="5"/>
-      <rect class="ap-matter" x="188" y="41" width="92" height="64" rx="6"/>
-      <path class="ap-guide" d="M200 53h68m-68 20h68m-68 20h68m-53-40v40m21-40v40m21-40v40"/>
-      <circle class="ap-point" cx="170" cy="76" r="3.4"/>
-      <circle class="ap-void" cx="245" cy="73" r="6.5"/>
-      <path class="ap-flow ap-pas-prompt" pathLength="1" d="M166 76H107"/>
-      <path class="ap-positron-trail" d="M175 76l70-3"/>
-      <g transform="translate(175 76)">
-        <g class="ap-pas-positron">
-          <circle class="ap-point" r="3.4"/>
-          <text class="ap-particle-label" x="-4" y="-10">e⁺</text>
+    <p id="principle-summary">The positron source sits between two pieces of the sample. A positron enters one piece and can become trapped near a vacancy before it annihilates. The start and stop detectors measure a lifetime often on the order of <strong>hundreds of picoseconds</strong> in solids.</p>
+    <svg class="principle-figure ap-pas-sequence" viewBox="0 0 480 282" role="img" aria-label="An isometric sample–source–sample sandwich lies between start and stop detectors. A zoomed view shows a positron entering the right sample, approaching a lattice vacancy, and annihilating.">
+      <g class="ap-pas-macro">
+        <rect class="ap-slab ap-pas-start" x="17" y="84" width="28" height="54" rx="4"/>
+        <rect class="ap-slab ap-pas-stop" x="213" y="84" width="28" height="54" rx="4"/>
+        <g stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+          <path fill="#d4e3e4" d="M79 80l17-16h90l-17 16z"/>
+          <path fill="#c0d6d7" d="M169 80l17-16v65l-17 16z"/>
+          <rect fill="#e8efef" x="79" y="80" width="40" height="65"/>
+          <rect fill="#ead0b9" x="119" y="80" width="11" height="65"/>
+          <rect fill="#e8efef" x="130" y="80" width="39" height="65"/>
+          <path fill="#e2b995" d="M119 80l17-16h11l-17 16z"/>
         </g>
+        <path class="ap-flow ap-pas-prompt" pathLength="1" d="M124 111H45"/>
+        <circle class="ap-point" cx="124" cy="111" r="3"/>
+        <path class="ap-positron-trail" d="M129 111l26-12"/>
+        <g transform="translate(129 111)">
+          <g class="ap-pas-macro-positron">
+            <circle class="ap-point" r="3"/>
+          </g>
+        </g>
+        <circle class="ap-guide ap-zoom-origin" cx="155" cy="99" r="9"/>
+        <path class="ap-flow ap-pas-gamma" pathLength="1" d="M155 99l58 12"/>
+        <text x="31" y="162" text-anchor="middle">Start</text>
+        <text x="227" y="162" text-anchor="middle">Stop</text>
+        <text x="125" y="183" text-anchor="middle">Sample · Source · Sample</text>
       </g>
-      <circle class="ap-flash ap-pas-flash" cx="245" cy="73" r="7"/>
-      <path class="ap-flow ap-pas-gamma" pathLength="1" d="M252 73h81"/>
-      <text x="90" y="124" text-anchor="middle">Start</text>
-      <text x="164" y="124" text-anchor="middle">Source</text>
-      <text x="235" y="124" text-anchor="middle">Sample</text>
-      <text x="351" y="124" text-anchor="middle">Stop</text>
-      <path class="ap-line" d="M71 177h297"/>
-      <path class="ap-flow ap-pas-prompt" pathLength="1" d="M121 177h12l5-25 7 25h15"/>
-      <path class="ap-flow ap-pas-gamma" pathLength="1" d="M286 177h12l5-25 7 25h15"/>
-      <path class="ap-flow ap-pas-gamma" pathLength="1" d="M138 192v9h165v-9"/>
-      <text x="220" y="217" text-anchor="middle">Time between signals = lifetime</text>
-      <text class="ap-lifetime-scale" x="220" y="235" text-anchor="middle">Hundreds of picoseconds</text>
+      <path class="ap-guide ap-zoom-guide" d="M162 93l35-46h72"/>
+      <g class="ap-atomic-view">
+        <rect class="ap-image-panel" x="269" y="17" width="193" height="171" rx="8"/>
+        <text x="365.5" y="39" text-anchor="middle">Atomic-scale view</text>
+        <path class="ap-lattice" d="M301 56h128m-128 23h128m-128 23h128m-128 23h128m-128 23h128M301 56v92m32-92v92m32-92v92m32-92v92m32-92v92"/>
+        <g class="ap-lattice-atoms">
+          <circle cx="301" cy="56" r="3.8"/>
+          <circle cx="333" cy="56" r="3.8"/>
+          <circle cx="365" cy="56" r="3.8"/>
+          <circle cx="397" cy="56" r="3.8"/>
+          <circle cx="429" cy="56" r="3.8"/>
+          <circle cx="301" cy="79" r="3.8"/>
+          <circle cx="333" cy="79" r="3.8"/>
+          <circle cx="365" cy="79" r="3.8"/>
+          <circle cx="397" cy="79" r="3.8"/>
+          <circle cx="429" cy="79" r="3.8"/>
+          <circle cx="301" cy="102" r="3.8"/>
+          <circle cx="333" cy="102" r="3.8"/>
+          <circle cx="397" cy="102" r="3.8"/>
+          <circle cx="429" cy="102" r="3.8"/>
+          <circle cx="301" cy="125" r="3.8"/>
+          <circle cx="333" cy="125" r="3.8"/>
+          <circle cx="365" cy="125" r="3.8"/>
+          <circle cx="397" cy="125" r="3.8"/>
+          <circle cx="429" cy="125" r="3.8"/>
+          <circle cx="301" cy="148" r="3.8"/>
+          <circle cx="333" cy="148" r="3.8"/>
+          <circle cx="365" cy="148" r="3.8"/>
+          <circle cx="397" cy="148" r="3.8"/>
+          <circle cx="429" cy="148" r="3.8"/>
+        </g>
+        <circle class="ap-void" cx="365" cy="102" r="7.3"/>
+        <path class="ap-positron-trail" d="M283 132L365 102"/>
+        <g transform="translate(283 132)">
+          <g class="ap-pas-positron">
+            <circle class="ap-point" r="3.8"/>
+            <text class="ap-particle-label" x="-1" y="-9">e⁺</text>
+          </g>
+        </g>
+        <circle class="ap-flash ap-pas-flash" cx="365" cy="102" r="10.5"/>
+        <path class="ap-guide" d="M371 107l15 44"/>
+        <text x="399" y="174" text-anchor="middle">Vacancy</text>
+      </g>
+      <path class="ap-line" d="M72 217h336"/>
+      <path class="ap-flow ap-pas-prompt" pathLength="1" d="M121 217h12l5-22 7 22h15"/>
+      <path class="ap-flow ap-pas-gamma" pathLength="1" d="M323 217h12l5-22 7 22h15"/>
+      <path class="ap-flow ap-pas-gamma" pathLength="1" d="M138 225v9h202v-9"/>
+      <text x="240" y="254" text-anchor="middle">Time between signals = lifetime</text>
+      <text class="ap-lifetime-scale" x="240" y="273" text-anchor="middle">Hundreds of picoseconds</text>
     </svg>
   </template>
 
