@@ -308,7 +308,7 @@
     .ap-imaging, .ap-pas-sequence { --ap-cycle: 6.8s; }
     .ap-patient { stroke: #426976; }
     .ap-positron-trail { stroke: #9d532e; stroke-width: 1.4; stroke-dasharray: 3 4; fill: none; }
-    .principle-figure .ap-particle-label { fill: #934821; font-weight: 600; }
+    .principle-figure :is(.ap-particle-label, .ap-lifetime-scale) { fill: #934821; font-weight: 600; }
     .ap-flash { fill: none; stroke: #a0522c; stroke-width: 1.7; }
     .ap-pet-lines { stroke: #68929b; stroke-dasharray: 4 4; opacity: .74; }
     .ap-image-panel { fill: #dbe9e9; stroke: #8daeb4; }
@@ -1073,7 +1073,7 @@
   </template>
 
   <template id="principle-pas">
-    <p id="principle-summary">A positron enters the sample and eventually annihilates with an electron. A prompt signal marks its emission and an annihilation photon marks the stop. The measured lifetime helps reveal defects such as vacancies.</p>
+    <p id="principle-summary">A positron enters the sample and eventually annihilates with an electron. A prompt signal marks its emission and an annihilation photon marks the stop. In many solids, positron lifetimes are on the order of <strong>hundreds of picoseconds</strong>. These lifetimes help reveal defects such as vacancies.</p>
     <svg class="principle-figure ap-pas-sequence" viewBox="0 0 440 244" role="img" aria-label="A source emits a positron into a material sample. A prompt gamma starts the timing, and an annihilation gamma stops it.">
       <rect class="ap-slab ap-pas-start" x="72" y="44" width="35" height="58" rx="5"/>
       <rect class="ap-slab ap-pas-stop" x="333" y="44" width="35" height="58" rx="5"/>
@@ -1099,7 +1099,8 @@
       <path class="ap-flow ap-pas-prompt" pathLength="1" d="M121 177h12l5-25 7 25h15"/>
       <path class="ap-flow ap-pas-gamma" pathLength="1" d="M286 177h12l5-25 7 25h15"/>
       <path class="ap-flow ap-pas-gamma" pathLength="1" d="M138 192v9h165v-9"/>
-      <text x="220" y="225" text-anchor="middle">Time between signals = lifetime</text>
+      <text x="220" y="217" text-anchor="middle">Time between signals = lifetime</text>
+      <text class="ap-lifetime-scale" x="220" y="235" text-anchor="middle">Hundreds of picoseconds</text>
     </svg>
   </template>
 
