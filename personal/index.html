@@ -314,7 +314,7 @@
     .ap-image-panel { fill: #dbe9e9; stroke: #8daeb4; }
     .ap-image-contour { fill: #edf4f4; stroke: #7c9da6; stroke-width: 1.15; }
     .principle-figure .ap-image-note { fill: #4b636f; font-size: 12px; }
-    .ap-pet-positron { transform: translate(5px, -5.6px); }
+    .ap-pet-positron { transform: translate(-2px, -5.7px); }
     .ap-pas-positron { transform: translate(29px, -1.2px); }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -344,8 +344,8 @@
     @keyframes ap-travel-pet {
       0%, 8%, 100% { transform: translate(0, 0); opacity: 0; }
       9% { opacity: 1; }
-      25% { transform: translate(16px, -18px); opacity: 1; }
-      27%, 99% { transform: translate(16px, -18px); opacity: 0; }
+      25% { transform: translate(-6px, -17px); opacity: 1; }
+      27%, 99% { transform: translate(-6px, -17px); opacity: 0; }
     }
     @keyframes ap-wait-electron {
       0%, 25% { opacity: 1; }
@@ -960,7 +960,7 @@
 
   <template id="principle-pet">
     <p id="principle-summary">A radiotracer in the body emits a positron. It travels a short distance before annihilating with an electron. The detector ring records both photons in coincidence. Many such events are combined to reconstruct the tracer distribution.</p>
-    <svg class="principle-figure ap-imaging" viewBox="0 0 440 244" role="img" aria-label="A positron emitted inside a patient meets an electron. Two photons reach the PET detector ring. Many lines of response contribute to a reconstructed image.">
+    <svg class="principle-figure ap-imaging" viewBox="0 0 440 244" role="img" aria-label="Head-end view of a patient lying on the PET bed. Annihilation photons reach the detector ring. Multiple coincidence events contribute to a reconstructed image.">
       <defs>
         <path id="principle-pet-scan-module" d="M115.9 35.1A78 78 0 0 1 142.1 35.1L140.3 45.9A67 67 0 0 0 117.7 45.9Z"/>
         <radialGradient id="principle-pet-uptake">
@@ -987,29 +987,32 @@
         <use href="#principle-pet-scan-module" transform="rotate(315 129 112)"/>
         <use href="#principle-pet-scan-module" transform="rotate(337.5 129 112)"/>
       </g>
-      <g class="ap-patient" fill="none" stroke-width="1.4" stroke-linecap="round">
-        <circle cx="124" cy="75" r="11"/>
-        <path d="M116 89c-9 1-13 6-15 15l-6 23m38-38c9 1 13 6 15 15l6 23M114 99l-2 28-2 23m23-51 3 28 2 23m-26-24c7 4 16 4 24 0m-12 7v21"/>
+      <g class="ap-patient" stroke-width="1.35" stroke-linejoin="round">
+        <rect x="85" y="137" width="88" height="7" rx="3" fill="#b6d0d2"/>
+        <path d="M98 144h62l-6 8h-50z" fill="#d3e3e4"/>
+        <path d="M90 136v-5c0-14 12-24 29-28 6-2 14-2 20 0 17 4 29 14 29 28v5z" fill="#e6efef"/>
+        <path d="M116 132v-5c0-9 5-15 13-15s13 6 13 15v5c-4 4-22 4-26 0z" fill="#f7fbfb"/>
+        <path d="M112 134q17 5 34 0" fill="none" stroke="#8aabb4"/>
       </g>
-      <path class="ap-positron-trail" d="M116 130L132 112"/>
-      <circle class="ap-point" cx="116" cy="130" r="2.5"/>
-      <g transform="translate(116 130)">
+      <path class="ap-positron-trail" d="M151 129L145 112"/>
+      <circle class="ap-point" cx="151" cy="129" r="2.5"/>
+      <g transform="translate(151 129)">
         <g class="ap-pet-positron">
           <circle class="ap-point" r="3"/>
           <text class="ap-particle-label" x="-10" y="-7" text-anchor="end">e⁺</text>
         </g>
       </g>
       <g class="ap-pet-electron">
-        <circle class="ap-void" cx="132" cy="112" r="3"/>
-        <text class="ap-particle-label" x="141" y="103">e⁻</text>
+        <circle class="ap-void" cx="145" cy="112" r="3"/>
+        <text class="ap-particle-label" x="154" y="101">e⁻</text>
       </g>
-      <circle class="ap-flash ap-pet-flash" cx="132" cy="112" r="6"/>
-      <path class="ap-flow ap-pet-ray" pathLength="1" d="M132 112H62"/>
-      <path class="ap-flow ap-pet-ray" pathLength="1" d="M132 112h64"/>
+      <circle class="ap-flash ap-pet-flash" cx="145" cy="112" r="6"/>
+      <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112H62"/>
+      <path class="ap-flow ap-pet-ray" pathLength="1" d="M145 112h51"/>
       <g class="ap-pet-lines" fill="none" stroke-width="1.1">
-        <path class="ap-line-a" d="M81.6 64.6 132 112 176.4 159.4"/>
-        <path class="ap-line-b" d="M81.6 159.4 132 112 176.4 64.6"/>
-        <path class="ap-line-c" d="M129 45 132 112 129 179"/>
+        <path class="ap-line-a" d="M90.3 57.3L183.7 150.7"/>
+        <path class="ap-line-b" d="M90.3 166.7L183.7 73.3"/>
+        <path class="ap-line-c" d="M145.0 46.9L145.0 177.1"/>
       </g>
       <path class="ap-line ap-result-arrow" d="M225 112h39m-6-6 6 6-6 6"/>
       <g>
@@ -1021,7 +1024,8 @@
           <ellipse fill="url(#principle-pet-uptake)" cx="329" cy="124" rx="18" ry="15" opacity=".34"/>
         </g>
       </g>
-      <text x="129" y="218" text-anchor="middle">Coincidence events</text>
+      <text x="129" y="210" text-anchor="middle">Coincidence events</text>
+      <text class="ap-image-note" x="129" y="229" text-anchor="middle">View from the head end</text>
       <text x="347" y="206" text-anchor="middle">Reconstructed uptake</text>
       <text class="ap-image-note" x="347" y="225" text-anchor="middle">Illustrative image</text>
     </svg>
