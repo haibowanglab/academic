@@ -509,6 +509,23 @@
     .pub { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-bottom: 15px; }
     .pub-id { padding-top: 3px; font-size: 14px; line-height: 1.6; color: var(--faint); font-variant-numeric: tabular-nums; }
     .pub-body { min-width: 0; }
+    .pub.has-highlight { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 274px); align-items: start; }
+    .pub-highlight { min-width: 0; margin: 0 0 5px 8px; }
+    .pub-highlight-image { display: block; padding: 7px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+    .pub-highlight-image:hover { border-color: var(--accent); }
+    .pub-highlight img { display: block; max-width: 100%; max-height: 144px; width: auto; height: auto; margin: 0 auto; }
+    .pub-highlight figcaption { margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .pub-highlight figcaption strong { font-weight: 600; color: var(--ink); }
+    .pub-highlight-credit { display: block; margin-top: 2px; font-size: 11px; color: var(--faint); }
+    @media (max-width: 720px) {
+      .pub.has-highlight { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
+      .pub-highlight { grid-column: 2; width: min(100%, 275px); margin: 2px 0 5px; }
+    }
+    @media print {
+      .pub.has-highlight { grid-template-columns: 40px minmax(0, 1fr); }
+      .pub-highlight { grid-column: 2; max-width: 230px; margin: 0; }
+    }
+
     .pub:target .pub-id { color: var(--accent); font-weight: 700; }
     .pub:target .pub-title { background: var(--plate); }
     .pub-title { margin: 0 0 2px; font: 400 19px/1.45 var(--serif); color: var(--ink); }
@@ -851,12 +868,18 @@
               <p class="pub-venue"><em>IEEE Transactions on Radiation and Plasma Medical Sciences</em>, Early Access (2026).</p>
               <p class="pub-doi"><a href="https://doi.org/10.1109/TRPMS.2026.3665469">doi:10.1109/TRPMS.2026.3665469</a></p>
             </div></li>
-            <li class="pub" data-kind="journal" id="j2"><span class="pub-id">J2</span><div class="pub-body">
+            <li class="pub has-highlight" data-kind="journal" id="j2"><span class="pub-id">J2</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1088/1361-6560/ae9a28">High spatial resolution dual-ended readout PET detector based on continuous resistive layer silicon photomultiplier</a></p>
               <p class="pub-authors">J. Xie, <strong>H. Wang</strong>, and J. Du</p>
               <p class="pub-venue"><em>Physics in Medicine &amp; Biology</em>, 71(18), 185012 (2026).</p>
               <p class="pub-doi"><a href="https://doi.org/10.1088/1361-6560/ae9a28">doi:10.1088/1361-6560/ae9a28</a></p>
-            </div></li>
+            </div>
+            <figure class="pub-highlight">
+              <a class="pub-highlight-image" href="https://iopscience.iop.org/article/10.1088/1361-6560/ae9a28#pmbae9a28f5" aria-label="Open Figure 5 for J2 in the original paper">
+                <img src="paper-figures/j2-fig5.webp" width="820" height="267" loading="lazy" decoding="async" alt="Measured flood histograms at three temperatures for the dual-ended CRL SiPM PET detector">
+              </a>
+              <figcaption><strong>Fig. 5</strong> · Crystal identification at three temperatures<span class="pub-highlight-credit"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+            </figure></li>
             <li class="pub" data-kind="journal" id="j3"><span class="pub-id">J3</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1109/TRPMS.2026.3696900">Ultra-High Spatial Resolution PET/Compton Detector Based on 0.32 mm Pitch GAGG Array</a></p>
               <p class="pub-authors">J. Xie, <strong>H. Wang</strong>, J. Qi, S. R. Cherry, and J. Du</p>
@@ -866,24 +889,42 @@
           </ol></div>
 
           <div class="pub-year" id="year-2025"><h3>2025</h3><ol class="pub-list">
-            <li class="pub" data-kind="journal" id="j4"><span class="pub-id">J4</span><div class="pub-body">
+            <li class="pub has-highlight" data-kind="journal" id="j4"><span class="pub-id">J4</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1186/s40658-025-00759-y">Dual-Ended Readout TOF-DOI PET Detectors Based on 3.2 mm and 1.6 mm Pitch LYSO Arrays</a></p>
               <p class="pub-authors"><strong>H. Wang</strong>, J. Xie, J. Qi, S. R. Cherry, and J. Du</p>
               <p class="pub-venue"><em>EJNMMI Physics</em>, 12(1), 51 (2025).</p>
               <p class="pub-doi"><a href="https://doi.org/10.1186/s40658-025-00759-y">doi:10.1186/s40658-025-00759-y</a></p>
-            </div></li>
-            <li class="pub" data-kind="journal" id="j5"><span class="pub-id">J5</span><div class="pub-body">
+            </div>
+            <figure class="pub-highlight">
+              <a class="pub-highlight-image" href="https://link.springer.com/article/10.1186/s40658-025-00759-y/figures/2" aria-label="Open Figure 2 for J4 in the original paper">
+                <img src="paper-figures/j4-fig2.webp" width="685" height="489" loading="lazy" decoding="async" alt="Photographs of three LYSO arrays and diagrams showing how each array is coupled to SiPMs">
+              </a>
+              <figcaption><strong>Fig. 2</strong> · LYSO arrays and SiPM coupling<span class="pub-highlight-credit"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+            </figure></li>
+            <li class="pub has-highlight" data-kind="journal" id="j5"><span class="pub-id">J5</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1109/TIM.2025.3570343">Development of Whole-Body TOF-DOI PET Detector Using Dual-Ended Readout Method</a></p>
               <p class="pub-authors"><strong>H. Wang</strong>, J. Xie, and J. Du</p>
               <p class="pub-venue"><em>IEEE Transactions on Instrumentation and Measurement</em>, 74, 4010509 (2025).</p>
               <p class="pub-doi"><a href="https://doi.org/10.1109/TIM.2025.3570343">doi:10.1109/TIM.2025.3570343</a></p>
-            </div></li>
-            <li class="pub" data-kind="journal" id="j6"><span class="pub-id">J6</span><div class="pub-body">
+            </div>
+            <figure class="pub-highlight">
+              <a class="pub-highlight-image" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12381906/#F4" aria-label="Open Figure 4 for J5 in the original paper">
+                <img src="paper-figures/j5-fig4.webp" width="637" height="580" loading="lazy" decoding="async" alt="Photograph of the dual-ended detector with a LYSO array, SiPM arrays, and PETsys modules">
+              </a>
+              <figcaption><strong>Fig. 4</strong> · Dual-ended PET detector<span class="pub-highlight-credit">© IEEE · Author manuscript</span></figcaption>
+            </figure></li>
+            <li class="pub has-highlight" data-kind="journal" id="j6"><span class="pub-id">J6</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1109/TRPMS.2024.3497774">A Time-Walk and Timing-Shift Correction Method for Dual-Ended Readout TOF-DOI PET Detectors</a></p>
               <p class="pub-authors"><strong>H. Wang</strong>, J. Xie, J. Qi, S. R. Cherry, and J. Du</p>
               <p class="pub-venue"><em>IEEE Transactions on Radiation and Plasma Medical Sciences</em>, 9(3), 277–283 (2025).</p>
               <p class="pub-doi"><a href="https://doi.org/10.1109/TRPMS.2024.3497774">doi:10.1109/TRPMS.2024.3497774</a></p>
-            </div></li>
+            </div>
+            <figure class="pub-highlight">
+              <a class="pub-highlight-image" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12493018/#F5" aria-label="Open Figure 5 for J6 in the original paper">
+                <img src="paper-figures/j6-fig5.webp" width="820" height="346" loading="lazy" decoding="async" alt="Measured coincidence timing spectra with and without time-walk and timing-shift corrections">
+              </a>
+              <figcaption><strong>Fig. 5</strong> · Timing spectra before and after correction<span class="pub-highlight-credit">© IEEE · Author manuscript</span></figcaption>
+            </figure></li>
             <li class="pub" data-kind="journal" id="j7"><span class="pub-id">J7</span><div class="pub-body">
               <p class="pub-title"><a href="https://doi.org/10.1002/mp.18103">High-resolution dual-ended readout PET detectors based on 0.5 mm pitch LYSO arrays with various reflectors</a></p>
               <p class="pub-authors">J. Xie, <strong>H. Wang</strong>, and J. Du</p>
